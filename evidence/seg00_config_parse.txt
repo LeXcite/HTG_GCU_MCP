@@ -1,0 +1,219 @@
+file captures/cfgseg_20261206_231142/seg00.bin (research tree; vendored copy: evidence/seg00_wire_capture.bin), 803 bytes
+header u32 LE = 795 (0x0000031b); body from offset 4
+3: bytes(12) 08 01 10 ce 01 20 01 32 03 40 80 10
+3: bytes(12) 08 02 10 d0 01 20 02 32 03 40 80 10
+3: bytes(12) 08 03 10 d2 01 20 03 32 03 40 80 10
+3: bytes(12) 08 04 10 d4 01 20 04 32 03 40 80 10
+3: bytes(12) 08 05 10 d6 01 20 05 32 03 40 80 10
+3: bytes(12) 08 06 10 d8 01 20 06 32 03 40 80 10
+3: bytes(12) 08 07 10 da 01 20 07 32 03 40 80 10
+3: bytes(12) 08 08 10 dc 01 20 08 32 03 40 80 10
+3: bytes(12) 08 09 10 de 01 20 09 32 03 40 80 10
+3: bytes(12) 08 0a 10 e0 01 20 0a 32 03 40 80 10
+3: bytes(12) 08 0b 10 e2 01 20 0b 32 03 40 80 10
+3: bytes(12) 08 0c 10 e4 01 20 0c 32 03 40 80 10
+3: bytes(41) 08 0d 10 e6 01 18 03 20 01 32 1e 08 10 12 02 98 ...
+  sub-walk:
+    1: varint 13
+    2: varint 230
+    3: varint 3
+    4: varint 1
+    6: bytes(30) 08 10 12 02 98 11 18 80 04 28 80 08 40 80 08 50 ...
+      sub-walk:
+        1: varint 16
+        2: bytes(2) 98 11
+        3: varint 512
+        5: varint 1024
+        8: varint 1024
+        10: varint 1024
+        20: varint 1024
+        21: varint 1024
+        23: varint 1024
+3: bytes(51) 08 0e 10 e8 01 18 03 20 02 2a 08 46 72 65 71 5f ...
+  sub-walk:
+    1: varint 14
+    2: varint 232
+    3: varint 3
+    4: varint 2
+    5: str(8) 'Freq_In2'
+    6: bytes(30) 08 3c 12 02 98 11 18 94 08 28 80 08 40 80 08 50 ...
+      sub-walk:
+        1: varint 60
+        2: bytes(2) 98 11
+        3: varint 1044
+        5: varint 1024
+        8: varint 1024
+        10: varint 1024
+        20: varint 1024
+        21: varint 1024
+        23: varint 1024
+3: bytes(43) 08 0f 10 ea 01 18 03 20 03 32 20 08 3c 12 04 e8 ...
+  sub-walk:
+    1: varint 15
+    2: varint 234
+    3: varint 3
+    4: varint 3
+    6: bytes(32) 08 3c 12 04 e8 07 98 11 18 c7 06 28 80 08 40 80 ...
+      sub-walk:
+        1: varint 60
+        2: bytes(4) e8 07 98 11
+        3: varint 839
+        5: varint 1024
+        8: varint 1024
+        10: varint 1024
+        20: varint 1024
+        21: varint 1024
+        23: varint 1024
+3: bytes(41) 08 10 10 ec 01 18 03 20 04 32 1e 08 3c 12 02 98 ...
+  sub-walk:
+    1: varint 16
+    2: varint 236
+    3: varint 3
+    4: varint 4
+    6: bytes(30) 08 3c 12 02 98 11 18 80 04 28 80 08 40 80 08 50 ...
+      sub-walk:
+        1: varint 60
+        2: bytes(2) 98 11
+        3: varint 512
+        5: varint 1024
+        8: varint 1024
+        10: varint 1024
+        20: varint 1024
+        21: varint 1024
+        23: varint 1024
+3: bytes(9) 08 11 10 c8 01 18 09 20 01
+3: bytes(9) 08 12 10 ca 01 18 09 20 02
+3: bytes(9) 08 13 10 cc 01 18 09 20 09
+4: bytes(78) 08 01 10 ee 01 18 03 20 01 32 43 10 80 20 18 80 ...
+  sub-walk:
+    1: varint 1
+    2: varint 238
+    3: varint 3
+    4: varint 1
+    6: bytes(67) 10 80 20 18 80 10 20 01 30 80 10 40 80 10 49 2b ...
+      sub-walk:
+        2: varint 4096
+        3: varint 2048
+        4: varint 1
+        6: varint 2048
+        8: varint 2048
+        9: fixed64 4607173411600762667
+        16: varint 1024
+        25: fixed64 4614613358185178726
+        26: fixed64 4617653287933653811
+        27: fixed64 4616189618054758400
+        28: fixed64 4611686018427387904
+4: bytes(78) 08 02 10 f0 01 18 03 20 02 32 43 10 80 20 18 80 ...
+  sub-walk:
+    1: varint 2
+    2: varint 240
+    3: varint 3
+    4: varint 2
+    6: bytes(67) 10 80 20 18 80 10 20 01 30 80 10 40 80 10 49 2b ...
+      sub-walk:
+        2: varint 4096
+        3: varint 2048
+        4: varint 1
+        6: varint 2048
+        8: varint 2048
+        9: fixed64 4607173411600762667
+        16: varint 1024
+        25: fixed64 4614613358185178726
+        26: fixed64 4617653287933653811
+        27: fixed64 4616189618054758400
+        28: fixed64 4611686018427387904
+4: bytes(7) 08 03 10 f2 01 20 03
+4: bytes(7) 08 04 10 f4 01 20 04
+4: bytes(7) 08 05 10 f6 01 20 05
+4: bytes(7) 08 06 10 f8 01 20 06
+4: bytes(7) 08 07 10 fa 01 20 07
+4: bytes(7) 08 08 10 fc 01 20 08
+4: bytes(81) 08 09 10 fe 01 18 03 20 09 32 46 10 80 20 18 80 ...
+  sub-walk:
+    1: varint 9
+    2: varint 254
+    3: varint 3
+    4: varint 9
+    6: bytes(70) 10 80 20 18 80 10 20 01 30 80 10 38 80 08 40 80 ...
+      sub-walk:
+        2: varint 4096
+        3: varint 2048
+        4: varint 1
+        6: varint 2048
+        7: varint 1024
+        8: varint 2048
+        9: fixed64 4607173411600762667
+        16: varint 1024
+        25: fixed64 4614613358185178726
+        26: fixed64 4617653287933653811
+        27: fixed64 4616189618054758400
+        28: fixed64 4611686018427387904
+5: bytes(26) 08 01 18 01 3a 14 0a 04 00 02 04 06 12 02 00 02 ...
+  sub-walk:
+    1: varint 1
+    3: varint 1
+    7: bytes(20) 0a 04 00 02 04 06 12 02 00 02 1a 08 02 02 04 00 ...
+      sub-walk:
+        1: bytes(4) 00 02 04 06
+        2: bytes(2) 00 02
+        3: bytes(8) 02 02 04 00 06 06 00 04
+5: bytes(30) 08 02 18 01 3a 18 0a 04 00 02 04 06 12 02 00 02 ...
+  sub-walk:
+    1: varint 2
+    3: varint 1
+    7: bytes(24) 0a 04 00 02 04 06 12 02 00 02 1a 0c 00 80 08 80 ...
+      sub-walk:
+        1: bytes(4) 00 02 04 06
+        2: bytes(2) 00 02
+        3: bytes(12) 00 80 08 80 08 00 80 08 00 00 80 08
+5: bytes(51) 08 03 18 01 3a 2d 0a 07 01 02 04 06 08 0a 0c 12 ...
+  sub-walk:
+    1: varint 3
+    3: varint 1
+    7: bytes(45) 0a 07 01 02 04 06 08 0a 0c 12 04 00 02 04 06 1a ...
+      sub-walk:
+        1: bytes(7) 01 02 04 06 08 0a 0c
+        2: bytes(4) 00 02 04 06
+        3: bytes(28) 00 02 00 02 00 02 00 02 00 02 00 06 04 06 04 00 ...
+          sub-walk:
+            0: varint 2
+            0: varint 2
+            0: varint 2
+            0: varint 2
+            0: varint 2
+            0: varint 6
+            0: wired type 4 - stopping here (13 of 28 bytes consumed)
+7: <cut off: i64>
+
+=== decode tests (06.12.2026) ===
+
+1) segment trailer CRC:
+   trailer u32 LE          = 0x16e48839
+   crc32c(data[:-4])       = 0x0b7215e9  no
+   vendor CRC32(data[:-4]) = 0x16e48839  MATCH
+   => trailer = vendor CRC32 (poly 0x04C11DB7, init 0, no final XOR) over header+body.
+      Segment copy is intact. Framing: [u32 body_len=795][protobuf body 795 B][trailer].
+
+2) param-config field 2 as packed varints (pull-up hypothesis):
+   id13           9811       -> [2200]
+   id14 Freq_In2  9811       -> [2200]
+   id15           e8079811   -> [1000, 2200]
+   id16           9811       -> [2200]
+   => 2200 / 1000 match the project pull-up resistor values (enablePullups=[2200],
+      the [330] test of 04.12). HYPOTHESIS: f2 = pull-up list.
+
+3) param-config field 3 (threshold hypothesis):
+   id13=512, id14=1044, id15=839, id16=512
+   => 1044 = the value the 15.10 vendor session left in configBackup (KNOWLEDGE_BASE
+      2/3); 839 = the <=839->0 boundary of the 95-log analysis. HYPOTHESIS: f3 = threshold.
+
+4) field-4 config fixed64 fields as doubles:
+   0x3feff7ced916872b -> 0.999
+   0x400a666666666666 -> 3.300
+   0x4015333333333333 -> 5.300
+   0x4010000000000000 -> 4.000
+   0x4000000000000000 -> 2.000
+   => 0.999/2.0/3.3/4.0/5.3 - volt-like values (5.3 rhymes with the 5.31...7.19 V
+      scope band on A4; hypothesis).
+
+5) full-file sha256: 6B231B72883DBE2E4CA202F38803F7AE6512F51AA94B48B74AEEAAB175920A1E

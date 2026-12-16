@@ -1,0 +1,1079 @@
+// ===== AdcConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message AdcConfiguration {
+  AdcConfiguration.AdcRange range = 1;
+  bool saturation = 2;
+  bool lowPassFilter = 3;
+  bool enableInterpolation = 4;
+  type17 inMinValue = 5;
+  type17 inMaxValue = 6;
+  type17 outMinValue = 7;
+  type17 outMaxValue = 8;
+  type17 faultMinValue = 9;
+  type17 faultMaxValue = 10;
+  bool pullupEnable = 11;
+  enum AdcRange {
+    range5V = 0;
+    rangeGcu5V = 1;
+    range12V = 2;
+    rangeRaw = 3;
+  }
+}
+
+// ===== AdcSwitchInput.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message AdcSwitchConfiguration {
+  AdcSwitchConfiguration.AdcRange range = 1;
+  AdcSwitchConfiguration.AdcSwitchMode mode = 9;
+  uint32 pullup = 2;
+  uint32 pulldown = 3;
+  uint32 precision = 4;
+  uint32 minVoltage = 10;
+  uint32 maxVoltage = 11;
+  bool enableFilter = 5;
+  type17 delay = 6;
+  type17 hold = 7;
+  type17 interspace = 8;
+  enum AdcSwitchMode {
+    modeResistors = 0;
+    modeVoltage = 1;
+  }
+  enum AdcRange {
+    range5V = 0;
+    rangeGcu5V = 1;
+    range12V = 2;
+    rangeRaw = 3;
+  }
+}
+
+// ===== AhrsInputConfig.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message AhrsInputConfiguration {
+  uint32 accX = 1;
+  uint32 accY = 2;
+  uint32 accZ = 3;
+  uint32 gyroX = 4;
+  uint32 gyroY = 5;
+  uint32 gyroZ = 6;
+  int32 gyroRange = 7;
+}
+
+// ===== CalibrationData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CalibrationData {
+  uint32 adcCalibrationCount = 1;
+  repeated CalibrationData.AdcCalibrationData adcCalibration = 2;
+  uint32 dacCalibrationCount = 3;
+  repeated CalibrationData.DacCalibrationData dacCalibration = 4;
+  uint32 freqInputsCalibrationCount = 5;
+  repeated CalibrationData.FreqCalibrationData freqInputsCalibration = 6;
+  uint32 digitalInputCalibrationCount = 7;
+  repeated CalibrationData.DigitalInputCalibrationData digitalInputCalibration = 8;
+  uint32 digitalOutputCalibrationCount = 9;
+  repeated CalibrationData.DigitalOutputCalibrationData digitalOutputCalibration = 10;
+  uint32 pwmCalibrationCount = 11;
+  repeated CalibrationData.PwmCalibrationData pwmCalibration = 12;
+  uint32 canbusCalibrationCount = 13;
+  repeated CalibrationData.CanbusCalibrationData canbusCalibrationData = 14;
+  uint32 qeiCalibrationCount = 15;
+  repeated CalibrationData.QeiCalibrationData qeiCalibrationData = 16;
+  type17 batteryVoltageAdcChannel = 100;
+  type17 gcu5VAdcChannel = 101;
+  type17 gcu5VstatusDigitalIn = 102;
+  type17 gcu12VAdcChannel = 103;
+  type17 gcu12VstatusIn = 104;
+  type17 gcu12VdacAdjust = 108;
+  type17 internal5VenableDigitalOut = 180;
+  type17 internal5VpgoodDigitalIn = 181;
+  type17 internal3V3enableDigitalOut = 182;
+  type17 internal3V3pgoodDigitalIn = 183;
+  type17 pwmOutputEnableDigitalOut = 105;
+  type17 pullupEnableDigitalOut = 106;
+  type17 sensorsEnableDigitalOut = 107;
+  type17 usbDetectDigitalIn = 110;
+  type17 powerDetectDigitalIn = 111;
+  type17 bluetoothWakeStateDigitalIn = 120;
+  type17 bluetoothWakeHwDigitaoOut = 121;
+  type17 bluetoothWakeSwDigitaoOut = 122;
+  type17 bluetoothMdlpEvDigitalOut = 123;
+  type17 bluetoothCmdMdlpSwitchDigitalOut = 124;
+  type17 ledADigitalOut = 130;
+  type17 ledBDigitalOut = 131;
+  type17 ledCDigitalOut = 132;
+  type17 ledDDigitalOut = 133;
+  type17 overcurrentResetOut = 140;
+  type17 overcurrentAlertIn = 141;
+  type17 overcurrentSenseAdc = 142;
+  type17 eraseButtonInput = 150;
+  type17 hardwareVersion = 200;
+  string serialNo = 201;
+  CalibrationData.DeviceType deviceType = 202;
+  enum DeviceType {
+    dtGcu = 0;
+    dtIoc = 1;
+    dtDcu = 2;
+  }
+  message AdcCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 level12v = 3;
+    uint32 level5v = 4;
+    uint32 levelGcu5V = 5;
+    uint32 pullup = 6;
+    uint32 specialFunctionId = 7;
+  }
+  message DacCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 level12v = 3;
+    uint32 level5v = 4;
+    uint32 levelGcu5V = 5;
+  }
+  message FreqPull {
+    uint32 value = 1;
+    uint32 outputId = 2;
+  }
+  message FreqCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 pullUpsCount = 3;
+    uint32 offsetDac = 4;
+    uint32 offset5V = 5;
+    uint32 pullupVoltageDac = 7;
+    uint32 pullup5V = 8;
+    uint32 pullupPulldownSwitch = 9;
+    uint32 diagnosticsAdc = 11;
+    repeated CalibrationData.FreqPull pullUps = 6;
+    repeated CalibrationData.FreqPull pullDowns = 10;
+  }
+  message DigitalInputCalibrationData {
+    uint32 logicalId = 1;
+    uint32 port = 2;
+    uint32 pin = 3;
+    bool invert = 4;
+    bool pullupEnable = 5;
+    bool pulldownEnable = 6;
+  }
+  message DigitalOutputCalibrationData {
+    uint32 logicalId = 1;
+    uint32 port = 2;
+    uint32 pin = 3;
+    bool invert = 4;
+    bool pullupEnable = 5;
+    bool pulldownEnable = 6;
+    CalibrationData.DigitalOutputCalibrationData.DriverType driverType = 20;
+    uint32 driverEnable = 21;
+    enum DriverType {
+      dtMcuGPIO = 0;
+      dtTLE94106 = 1;
+    }
+  }
+  message PwmCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    bool inverted = 3;
+    uint32 adcSenseChannel = 4;
+    uint32 adcZeroValue = 5;
+    uint32 adc5Avalue = 6;
+    uint32 adcGain = 7;
+    uint32 inhibitOut = 10;
+    uint32 idleIn = 13;
+    uint32 denOut = 14;
+    uint32 diagnosticAdc = 11;
+    uint32 diagnosticPu = 12;
+    CalibrationData.PwmCalibrationData.DriverType driverType = 20;
+    enum DriverType {
+      dtLegacy = 0;
+      dtBTG7003 = 1;
+    }
+  }
+  message CanbusCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 terminationEnable = 3;
+    uint32 txrxStby = 4;
+    uint32 interrupt = 5;
+  }
+  message QeiCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 offsetDac = 4;
+    uint32 offset5V = 5;
+    uint32 diagnosticsAdcA = 11;
+    uint32 diagnosticsAdcB = 12;
+    uint32 diagnosticsPullupA = 13;
+    uint32 diagnosticsPullupB = 14;
+  }
+}
+
+// ===== CalibrationDataLimits.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CalibrationTemplateData {
+  uint32 adcCalibrationCount = 1;
+  repeated CalibrationTemplateData.AdcCalibrationData adcCalibration = 2;
+  uint32 dacCalibrationCount = 3;
+  repeated CalibrationTemplateData.DacCalibrationData dacCalibration = 4;
+  uint32 freqInputsCalibrationCount = 5;
+  repeated CalibrationTemplateData.FreqCalibrationData freqInputsCalibration = 6;
+  uint32 digitalInputCalibrationCount = 7;
+  repeated CalibrationTemplateData.DigitalInputCalibrationData digitalInputCalibration = 8;
+  uint32 digitalOutputCalibrationCount = 9;
+  repeated CalibrationTemplateData.DigitalOutputCalibrationData digitalOutputCalibration = 10;
+  uint32 pwmCalibrationCount = 11;
+  repeated CalibrationTemplateData.PwmCalibrationData pwmCalibration = 12;
+  uint32 canbusCalibrationCount = 13;
+  repeated CalibrationTemplateData.CanbusCalibrationData canbusCalibrationData = 14;
+  uint32 qeiCalibrationCount = 15;
+  repeated CalibrationTemplateData.QeiCalibrationData qeiCalibrationData = 16;
+  type17 batteryVoltageAdcChannel = 100;
+  type17 gcu5VAdcChannel = 101;
+  type17 gcu5VstatusDigitalIn = 102;
+  type17 gcu12VAdcChannel = 103;
+  type17 gcu12VstatusIn = 104;
+  type17 gcu12VdacAdjust = 108;
+  type17 internal5VenableDigitalOut = 180;
+  type17 internal5VpgoodDigitalIn = 181;
+  type17 internal3V3enableDigitalOut = 182;
+  type17 internal3V3pgoodDigitalIn = 183;
+  type17 pwmOutputEnableDigitalOut = 105;
+  type17 pullupEnableDigitalOut = 106;
+  type17 sensorsEnableDigitalOut = 107;
+  type17 usbDetectDigitalIn = 110;
+  type17 powerDetectDigitalIn = 111;
+  type17 bluetoothWakeStateDigitalIn = 120;
+  type17 bluetoothWakeHwDigitaoOut = 121;
+  type17 bluetoothWakeSwDigitaoOut = 122;
+  type17 bluetoothMdlpEvDigitalOut = 123;
+  type17 bluetoothCmdMdlpSwitchDigitalOut = 124;
+  type17 ledADigitalOut = 130;
+  type17 ledBDigitalOut = 131;
+  type17 ledCDigitalOut = 132;
+  type17 ledDDigitalOut = 133;
+  type17 overcurrentResetOut = 140;
+  type17 overcurrentAlertIn = 141;
+  type17 overcurrentSenseAdc = 142;
+  type17 eraseButtonInput = 150;
+  type17 hardwareVersion = 200;
+  string serialNo = 201;
+  CalibrationTemplateData.DeviceType deviceType = 202;
+  enum DeviceType {
+    dtGcu = 0;
+    dtIoc = 1;
+    dtDcu = 2;
+  }
+  message AdcCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 level12v = 3;
+    uint32 level5v = 4;
+    uint32 levelGcu5V = 5;
+    uint32 pullup = 6;
+    uint32 specialFunctionId = 7;
+    uint32 levelMin12v = 103;
+    uint32 levelMin5v = 104;
+    uint32 levelMinGcu5V = 105;
+    uint32 levelMax12v = 203;
+    uint32 levelMax5v = 204;
+    uint32 levelMaxGcu5V = 205;
+    CalibrationTemplateData.AdcCalibrationData.CalibrationMode calibrationMode = 206;
+    enum CalibrationMode {
+      out5V = 0;
+      batPositive = 1;
+    }
+  }
+  message DacCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 level12v = 3;
+    uint32 level5v = 4;
+    uint32 levelGcu5V = 5;
+    uint32 levelMin12v = 103;
+    uint32 levelMin5v = 104;
+    uint32 levelMinGcu5V = 105;
+    uint32 levelMax12v = 203;
+    uint32 levelMax5v = 204;
+    uint32 levelMaxGcu5V = 205;
+  }
+  message FreqPull {
+    uint32 value = 1;
+    uint32 outputId = 2;
+  }
+  message FreqCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 pullUpsCount = 3;
+    uint32 offsetDac = 4;
+    uint32 offset5V = 5;
+    uint32 pullupVoltageDac = 7;
+    uint32 pullup5V = 8;
+    uint32 pullupPulldownSwitch = 9;
+    uint32 diagnosticsAdc = 11;
+    repeated CalibrationTemplateData.FreqPull pullUps = 6;
+    repeated CalibrationTemplateData.FreqPull pullDowns = 10;
+    uint32 offsetMin5V = 105;
+    uint32 offsetMax5V = 205;
+    uint32 pullupMin5V = 108;
+    uint32 pullupMax5V = 208;
+    uint32 diagnosticsAdcMin5Vvalue = 112;
+    uint32 diagnosticsAdcMax5Vvalue = 212;
+  }
+  message DigitalInputCalibrationData {
+    uint32 logicalId = 1;
+    uint32 port = 2;
+    uint32 pin = 3;
+    bool invert = 4;
+    bool pullupEnable = 5;
+    bool pulldownEnable = 6;
+  }
+  message DigitalOutputCalibrationData {
+    uint32 logicalId = 1;
+    uint32 port = 2;
+    uint32 pin = 3;
+    bool invert = 4;
+    bool pullupEnable = 5;
+    bool pulldownEnable = 6;
+    CalibrationTemplateData.DigitalOutputCalibrationData.DriverType driverType = 20;
+    uint32 driverEnable = 21;
+    enum DriverType {
+      dtMcuGPIO = 0;
+      dtTLE94106 = 1;
+    }
+  }
+  message PwmCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    bool inverted = 3;
+    uint32 adcSenseChannel = 4;
+    uint32 adcZeroValue = 5;
+    uint32 adc5Avalue = 6;
+    uint32 adcGain = 7;
+    uint32 inhibitOut = 10;
+    uint32 idleIn = 13;
+    uint32 denOut = 14;
+    uint32 diagnosticAdc = 11;
+    uint32 diagnosticPu = 12;
+    CalibrationTemplateData.PwmCalibrationData.DriverType driverType = 20;
+    uint32 adcMinZeroValue = 105;
+    uint32 adcMin5Avalue = 106;
+    uint32 adcMaxZeroValue = 205;
+    uint32 adcMax5Avalue = 206;
+    enum DriverType {
+      dtLegacy = 0;
+      dtBTG7003 = 1;
+    }
+  }
+  message CanbusCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 terminationEnable = 3;
+    uint32 txrxStby = 4;
+    uint32 interrupt = 5;
+  }
+  message QeiCalibrationData {
+    uint32 logicalId = 1;
+    uint32 hardwareChannel = 2;
+    uint32 offsetDac = 4;
+    uint32 offset5V = 5;
+    uint32 diagnosticsAdcA = 11;
+    uint32 diagnosticsAdcB = 12;
+    uint32 diagnosticsPullupA = 13;
+    uint32 diagnosticsPullupB = 14;
+    uint32 offsetMin5V = 105;
+    uint32 offsetMax5V = 205;
+  }
+}
+
+// ===== CanBusInputConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanbusInputConfiguration {
+  fixed32 messageId = 2;
+  CanbusInputConfiguration.IdType messageIdType = 3;
+  CanbusInputConfiguration.InputType type = 4;
+  uint32 length = 5;
+  uint32 offset = 6;
+  bool enableInterpolation = 18;
+  int32 rawMinValue = 7;
+  int32 rawMaxValue = 8;
+  int32 outMinValue = 13;
+  int32 outMaxValue = 14;
+  uint32 faultInputId = 17;
+  type17 faultMinValue = 15;
+  type17 faultMaxValue = 16;
+  bool saturate = 9;
+  int32 defaultValue = 10;
+  int32 faultValue = 19;
+  uint32 timeout = 11;
+  CanbusInputConfiguration.TimeoutMode timeoutMode = 12;
+  enum IdType {
+    Extended = 0;
+    Standard = 1;
+  }
+  enum InputType {
+    UnsignedBigEndian = 0;
+    UnsignedLittleEndian = 1;
+    SignedBigEndian = 2;
+    SignedLittleEndian = 3;
+    BitField = 4;
+    BitFieldBigEndian = 7;
+    FloatLittleEndian = 5;
+    FloatBigEndian = 6;
+  }
+  enum TimeoutMode {
+    UsePrevious = 0;
+    UseDefault = 1;
+    UseFault = 2;
+  }
+}
+
+// ===== CanObjectInput.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanObjectInputData {
+  uint32 canObjectId = 1;
+  bool enableFilter = 2;
+  type17 delay = 3;
+  type17 hold = 4;
+  type17 interspace = 5;
+}
+
+// ===== CanObjectOutput.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanObjectOutputData {
+  uint32 canObjectId = 1;
+}
+
+// ===== CanbusOutputConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanbusOutputConfiguration {
+  fixed32 messageId = 2;
+  CanbusOutputConfiguration.IdType messageIdType = 3;
+  CanbusOutputConfiguration.OutputType type = 4;
+  uint32 length = 5;
+  uint32 offset = 6;
+  int32 inMinValue = 11;
+  int32 inMaxValue = 12;
+  int32 rawMinValue = 7;
+  int32 rawMaxValue = 8;
+  int32 defaultValue = 10;
+  enum IdType {
+    Extended = 0;
+    Standard = 1;
+  }
+  enum OutputType {
+    UnsignedBigEndian = 0;
+    UnsignedLittleEndian = 1;
+    SignedBigEndian = 2;
+    SignedLittleEndian = 3;
+    BitField = 4;
+    CounterField = 6;
+    BitCounterField = 7;
+  }
+}
+
+// ===== CompareInput.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CompareConfiguration {
+  uint32 input = 1;
+  int32 value = 2;
+  CompareConfiguration.CompareMode compareMode = 9;
+  int32 deviation = 10;
+  bool enableFilter = 5;
+  type17 delay = 6;
+  type17 hold = 7;
+  type17 interspace = 8;
+  enum CompareMode {
+    Equal = 0;
+    LessThan = 1;
+    GreaterThan = 2;
+    WindowCompare = 3;
+  }
+}
+
+// ===== Config.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message ConfigData {
+  uint32 version = 1;
+  string password = 2;
+  repeated Input inputs = 3;
+  repeated Output outputs = 4;
+  repeated Map maps = 5;
+  repeated Driver drivers = 6;
+  repeated Canbus canbus = 7;
+  repeated CanbusRouterConfig canbusRouter = 13;
+  uint32 canObjectCount = 8;
+  repeated Estimations estimationData = 9;
+  Units units = 10;
+  string gcuNo = 11;
+  string deviceDescription = 12;
+}
+message Units {
+  Units.Pressure pressureUnit = 1;
+  Units.Torque torqueUnit = 2;
+  Units.Time timeUnit = 3;
+  Units.Temperature temperatureUnit = 4;
+  Units.Speed speedUnit = 5;
+  Units.Angle angleUnit = 6;
+  Units.None noneUnit = 7;
+  Units.Bool boolUnit = 8;
+  Units.Percent percentUnit = 9;
+  Units.FreqOfRotation freqOfRotationUnit = 10;
+  Units.Lambda lambdaUnit = 11;
+  Units.Gear gearUnit = 12;
+  Units.Mode modeUnit = 13;
+  Units.Ratio ratioUnit = 14;
+  enum Pressure {
+    kPa = 0;
+    Bar = 1;
+    mBar = 2;
+  }
+  enum Torque {
+    Nm = 0;
+    FtLb = 1;
+  }
+  enum Time {
+    ms = 0;
+    us = 1;
+    s = 2;
+  }
+  enum Temperature {
+    celcius = 0;
+    farenheit = 1;
+  }
+  enum Speed {
+    kph = 0;
+    mph = 1;
+  }
+  enum Angle {
+    degree = 0;
+    radian = 1;
+  }
+  enum None {
+    none = 0;
+  }
+  enum Bool {
+    truefalse = 0;
+  }
+  enum Percent {
+    percent = 0;
+  }
+  enum FreqOfRotation {
+    rpm = 0;
+  }
+  enum Lambda {
+    lambda = 0;
+  }
+  enum Gear {
+    gear = 0;
+  }
+  enum Mode {
+    mode = 0;
+  }
+  enum Ratio {
+    ratio = 0;
+  }
+}
+message Input {
+  int32 id = 1;
+  type17 dataloggerChannel = 2;
+  int32 type = 3;
+  uint32 pin = 4;
+  string alias = 5;
+  bytes config = 6;
+  Map linearization = 7;
+  float minValue = 8;
+  float maxValue = 9;
+  string unit = 10;
+  bool isPreset = 20;
+  enum Type {
+    AdcInput = 0;
+    FrequencyInput = 1;
+    DigitalInput = 2;
+    PhonicWheelInput = 3;
+    CanbusInput = 4;
+    AnalogSwitchInput = 5;
+    ConstantValueInput = 6;
+    CompareInput = 7;
+    DivideInput = 8;
+    CurrentSenseInput = 9;
+    DutyInput = 10;
+    MapInput = 11;
+    AhrsInput = 12;
+    RbcInput = 13;
+    CanobjectInput = 14;
+    CounterInput = 15;
+    SystemInput = 17;
+    WaveformInput = 19;
+    TestInput = 99;
+  }
+}
+message Output {
+  uint32 id = 1;
+  type17 dataloggerChannel = 2;
+  int32 type = 3;
+  uint32 pin = 4;
+  string alias = 5;
+  bytes config = 6;
+  float minValue = 7;
+  float maxValue = 8;
+  string unit = 9;
+  bool isPreset = 20;
+  enum Type {
+    PwmOutput = 0;
+    DacOutput = 1;
+    CanbusOutput = 2;
+    CurrentOutput = 3;
+    MapOutput = 4;
+    SplitterOutput = 5;
+    PowerOutput = 6;
+    CanobjectOutput = 7;
+    TachoOutput = 8;
+    TestOutput = 99;
+  }
+}
+message Map {
+  uint32 id = 1;
+  string alias = 2;
+  type17 mapTunerId = 3;
+  type17 xAxisChannel = 4;
+  type17 yAxisChannel = 5;
+  Map.MapType type = 6;
+  bytes config = 7;
+  enum MapType {
+    Point3dMap = 0;
+    Interpolated3dMap = 1;
+    NearestNeighbour3dMap = 2;
+  }
+}
+message Driver {
+  uint32 id = 1;
+  uint32 type = 2;
+  bytes config = 3;
+  bytes guiConfig = 4;
+}
+message CanbusInputFrameDescription {
+  fixed32 messageId = 1;
+  int32 inputCount = 2;
+}
+message CanbusOutputFrameDescription {
+  fixed32 messageId = 1;
+  int32 outputCount = 2;
+  int32 frameLength = 3;
+  int32 period = 4;
+  bool updateIfDirty = 5;
+}
+message CanbusEntityHandler {
+  int32 entityId = 1;
+  int32 type = 2;
+  bytes config = 3;
+}
+message Canbus {
+  int32 canbusId = 1;
+  int32 baudrate = 2;
+  bool fdEnable = 14;
+  int32 fdBaudrate = 15;
+  bool enableTermination = 11;
+  int32 standardInputFrameCount = 3;
+  repeated CanbusInputFrameDescription standardInputFrames = 4;
+  int32 extendedInputFrameCount = 5;
+  repeated CanbusInputFrameDescription extendedInputFrames = 6;
+  int32 standardOutputFrameCount = 7;
+  repeated CanbusOutputFrameDescription standardOutputFrames = 8;
+  int32 extendedOutputFrameCount = 9;
+  repeated CanbusOutputFrameDescription extendedOutputFrames = 10;
+  int32 entitiesCount = 12;
+  repeated CanbusEntityHandler entityHandler = 13;
+}
+message CanbusRouterConfig {
+  int32 sourceCanbusId = 1;
+  int32 destinationCanbusId = 2;
+}
+message Estimations {
+  int32 id = 1;
+  int32 size = 2;
+  repeated double thetaValues = 3;
+  repeated double pValues = 4;
+  bool initialized = 5;
+  double yMinSaturation = 6;
+  double yMaxSaturation = 7;
+  bool enableSaturation = 8;
+  bool dynamicSaturation = 9;
+}
+
+// ===== ConstantValueConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message ConstantValueInputConfiguration {
+  type17 value = 1;
+}
+
+// ===== CounterInputConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CounterInputConfiguration {
+  int32 upInputId = 1;
+  int32 downInputId = 2;
+  int32 resetInputId = 3;
+  int32 minValue = 4;
+  int32 maxValue = 5;
+  int32 step = 6;
+  int32 startValue = 7;
+  int32 resetValue = 8;
+  bool rolover = 9;
+}
+
+// ===== CurrentConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CurrentConfiguration {
+  uint32 resistance = 2;
+  double resistanceDouble = 27;
+  double resistanceMin = 25;
+  double resistanceMax = 26;
+  uint32 currentRange = 3;
+  double currentRangeDouble = 28;
+  bool enableInterpolation = 4;
+  type17 inMinValue = 5;
+  type17 inMaxValue = 6;
+  type17 outMinValue = 7;
+  type17 outMaxValue = 8;
+  double lambda = 9;
+  uint32 temperatureInput = 15;
+  uint32 ditherPeriod = 18;
+  double ditherCurrent = 19;
+  uint32 frequency = 17;
+  bool peakAndHoldEnable = 20;
+  type17 peakAndHoldPeakValue = 21;
+  type17 peakAndHoldPeakTime = 22;
+  type17 peakAndHoldHoldValue = 23;
+  bool peakAndHoldEnableProportionalHold = 24;
+  type17 __unused1 = 10;
+  type17 __unused2 = 11;
+  type17 __unused3 = 12;
+  type17 __unused4 = 13;
+  type17 __unused5 = 14;
+  uint32 __unused6 = 16;
+}
+
+// ===== DacConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message DacConfiguration {
+  DacConfiguration.DacRange range = 1;
+  bool enableInterpolation = 2;
+  type17 inMinValue = 3;
+  type17 inMaxValue = 4;
+  type17 outMinValue = 5;
+  type17 outMaxValue = 6;
+  enum DacRange {
+    range5V = 0;
+    rangeGcu5V = 1;
+    range12V = 2;
+    rangeRaw = 3;
+  }
+}
+
+// ===== DeviceData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message DeviceData {
+  uint32 version = 1;
+  string gcuSerialNo = 2;
+  bytes config = 10;
+  bytes dynamicAdaptationBackup = 13;
+  bytes dynamicAdaptation = 14;
+  bytes valveAdaptation = 15;
+  bytes transmissionConfig = 16;
+  bytes staticAdaptation = 17;
+}
+
+// ===== DigitalInputConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message DigitalInConfiguration {
+  bool enableFilter = 1;
+  type17 delay = 2;
+  type17 hold = 3;
+  type17 interspace = 4;
+  bool invert = 10;
+  DigitalInConfiguration.Mode mode = 20;
+  enum Mode {
+    DigitalIn = 0;
+    Duty = 1;
+    Frequency = 2;
+    Time = 3;
+  }
+}
+
+// ===== DivideInputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message DivideInputConfigData {
+  uint32 dividentInputId = 1;
+  uint32 dividerInputId = 2;
+  type17 multiplier = 3;
+  type17 infinityValue = 4;
+  DivideInputConfigData.Operation operation = 9;
+  enum Operation {
+    Divide = 0;
+    Multiply = 1;
+    Add = 2;
+    Subtract = 3;
+    And = 4;
+    Or = 5;
+    Xor = 6;
+  }
+}
+
+// ===== DutyInConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message DutyInConfiguration {
+  uint32 toothCount = 1;
+  repeated uint32 enablePullups = 2;
+  uint32 referenceVoltage = 3;
+  uint32 pullupVoltage = 5;
+  DutyInConfiguration.PullMode pullMode = 6;
+  int32 medianFilterLength = 4;
+  bool invert = 7;
+  uint32 referenceVoltageHi = 8;
+  uint32 referenceVoltageLo = 9;
+  uint32 faultVoltageHi = 10;
+  uint32 faultVoltageLo = 11;
+  DutyInConfiguration.Mode mode = 12;
+  enum PullMode {
+    Up = 0;
+    Down = 1;
+  }
+  enum Mode {
+    Duty = 0;
+    Time = 1;
+  }
+}
+
+// ===== GearRatioCounterConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message GearRatioCounterConfiguration {
+  uint32 pinA = 1;
+  type17 pinAtoothCount = 2;
+  uint32 pinB = 3;
+  type17 pinBtoothCount = 4;
+}
+
+// ===== InputQeiConfig.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message InputQeiConfiguration {
+  uint32 referenceVoltage = 3;
+  uint32 referenceVoltageHi = 8;
+  uint32 referenceVoltageLo = 9;
+  uint32 faultVoltageHi = 10;
+  uint32 faultVoltageLo = 11;
+}
+
+// ===== MapConfig.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message Map2DPoint {
+  int32 x = 1;
+  int32 value = 2;
+}
+message Map2D {
+  repeated Map2DPoint points = 1;
+}
+message Map3DPoint {
+  int32 x = 1;
+  int32 y = 2;
+  int32 value = 3;
+}
+message Map3DRow {
+  repeated int32 values = 1;
+}
+message Map3D {
+  repeated type17 x = 1;
+  repeated type17 y = 2;
+  repeated type17 values = 3;
+}
+
+// ===== MapInputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message MapInputConfigData {
+  int32 inputId = 1;
+  repeated type17 inputValues = 4;
+  repeated type17 outputValues = 3;
+}
+
+// ===== MapOutputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message MapOutputConfigData {
+  int32 outputId = 1;
+  type17 defaultValue = 2;
+  repeated type17 inputValues = 4;
+  repeated type17 outputValues = 3;
+}
+
+// ===== PhonicWheelConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message PhonicWheelConfiguration {
+  uint32 toothCount = 1;
+  uint32 missingToothCount = 14;
+  repeated uint32 enablePullups = 2;
+  PhonicWheelConfiguration.PullMode pullMode = 6;
+  int32 medianFilterLength = 4;
+  PhonicWheelConfiguration.SignalMode signalMode = 7;
+  uint32 referenceVoltage = 3;
+  uint32 referenceVoltageHi = 8;
+  uint32 referenceVoltageLo = 9;
+  uint32 faultVoltageHi = 10;
+  uint32 faultVoltageLo = 11;
+  uint32 pullupVoltage = 5;
+  uint32 referenceVoltagePullup = 20;
+  uint32 referenceVoltageHiPullup = 21;
+  uint32 referenceVoltageLoPullup = 22;
+  uint32 faultVoltageHiPullup = 23;
+  uint32 faultVoltageLoPullup = 34;
+  repeated uint32 referenceBpVoltageBpRpm = 35;
+  repeated float referenceBpVoltage = 36;
+  repeated float referenceBpVoltagePullup = 37;
+  PhonicWheelConfiguration.Mode mode = 12;
+  PhonicWheelConfiguration.InputConfig inputConfig = 13;
+  bool decodeSent = 40;
+  enum PullMode {
+    Up = 0;
+    Down = 1;
+  }
+  enum SignalMode {
+    smLegacy = 0;
+    smPositivePulse = 1;
+    smNegativePulse = 2;
+    smQuadrature = 3;
+    smQuadratureRisingEdge = 4;
+    smQuadratureFallingEdge = 5;
+  }
+  enum Mode {
+    Frequency = 0;
+    Duty = 1;
+    Time = 2;
+    Voltage = 3;
+    Counter = 4;
+  }
+  enum InputConfig {
+    Configure = 0;
+    SkipConfiguration = 1;
+  }
+}
+
+// ===== PowerOutputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message PowerOutputConfigData {
+  uint32 OvercurrentErrorOutputIds = 1;
+  uint32 UndercurrentWarningOutputIds = 2;
+  uint32 softStartRiseTime = 3;
+  uint32 hickupDelay = 4;
+  uint32 hickupCount = 5;
+  uint32 hickupCounterResetDelay = 6;
+  uint32 undercurrentLimit = 7;
+  uint32 overcurrentLimit = 8;
+}
+
+// ===== PwmConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message PwmConfiguration {
+  bool invert = 1;
+  PwmConfiguration.Mode mode = 2;
+  uint32 currentLimit = 3;
+  uint32 frequency = 17;
+  bool peakAndHoldEnable = 20;
+  type17 peakAndHoldPeakValue = 21;
+  type17 peakAndHoldPeakTime = 22;
+  type17 peakAndHoldHoldValue = 23;
+  bool peakAndHoldEnableProportionalHold = 24;
+  enum Mode {
+    modePWM = 0;
+    modeCurrent = 1;
+  }
+}
+
+// ===== RbcInputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message RbcInputConfigData {
+  repeated uint32 inputIds = 1;
+}
+
+// ===== SlipCounterConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message SlipCounterConfiguration {
+  uint32 pinA = 1;
+  type17 pinAtoothCount = 2;
+  uint32 pinB = 3;
+  type17 pinBtoothCount = 4;
+}
+
+// ===== SplitterOutputConfig.proto (package None, syntax None) deps=[]
+message SplitterOutputConfigData {
+  repeated int32 outputIds = 1;
+}
+
+// ===== SystemInputConfigurationData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message SystemInputConfigurationData {
+}
+
+// ===== TachoOutputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message TachoOutputConfigData {
+  int32 toothCount = 1;
+  TachoOutputConfigData.IdleState idleState = 2;
+  enum IdleState {
+    isLow = 0;
+    isHigh = 1;
+    isKeep = 2;
+  }
+}
+
+// ===== TestInputConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message TestInputConfiguration {
+  TestInputConfiguration.TestInputRange range = 1;
+  bool saturation = 2;
+  bool enableInterpolation = 4;
+  type17 sint32Value = 5;
+  int32 int32Value = 6;
+  uint32 uint32Value = 7;
+  int32 inputId = 9;
+  repeated type17 inputValues = 10;
+  repeated type17 outputValues = 11;
+  repeated int32 inputIds = 12;
+  fixed32 messageId = 13;
+  enum TestInputRange {
+    range5V = 0;
+    rangeGcu5V = 1;
+    range12V = 2;
+    rangeRaw = 3;
+  }
+}
+
+// ===== TestOutputConfiguration.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message TestOutputConfiguration {
+  TestOutputConfiguration.TestOutputRange range = 1;
+  bool saturation = 2;
+  bool enableInterpolation = 4;
+  type17 inMinValue = 5;
+  int32 outputId = 9;
+  repeated type17 inputValues = 10;
+  repeated type17 outputValues = 11;
+  repeated int32 outputIds = 12;
+  fixed32 messageId = 13;
+  enum TestOutputRange {
+    range5V = 0;
+    rangeGcu5V = 1;
+    range12V = 2;
+    rangeRaw = 3;
+  }
+}
+
+// ===== WaveformInputConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message WaveformInputConfigData {
+  int32 inputId = 1;
+  bool waveformFallTriggerRepeat = 2;
+  bool waveformRiseTriggerRepeat = 3;
+  int32 waveformFallTriggerMinimumRepeats = 4;
+  int32 waveformRiseTriggerMinimumRepeats = 5;
+  type17 idleValueAtLowState = 6;
+  type17 idleValueAtHighState = 7;
+  repeated type17 fallTriggerTimeValues = 8;
+  repeated type17 fallTriggerInputValues = 9;
+  repeated type17 raiseTriggerTimeValues = 10;
+  repeated type17 raiseTriggerInputValues = 11;
+}
+

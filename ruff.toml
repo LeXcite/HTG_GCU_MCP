@@ -1,0 +1,21 @@
+# Ruff configuration (gcu_mcp package + tests).
+#
+# House style decisions (deliberate, not debt):
+# - percent-formatting ("%s" % x) is used consistently across the package
+#   and matches the style of the reference tools (tools/*.py) -> UP031 off.
+# - broad "except Exception: pass" in cleanup/close paths is intentional
+#   (a failing journal write must never break link teardown) -> SIM105 off.
+# - test fakes (FakeLink, FakeSerial) mirror the real interfaces, so they
+#   carry unused-but-required arguments -> ARG off in tests.
+
+line-length = 100
+
+[lint]
+# BLE001/S110: broad except-pass in cleanup/close paths is deliberate -
+# a failing journal write or port close must never break teardown.
+ignore = ["UP031", "SIM105", "BLE001", "S110"]
+
+[lint.per-file-ignores]
+"tests/*" = ["ARG001", "ARG002", "SIM115", "RUF012"]
+# Journal holds its file handle open for the object's lifetime by design.
+"gcu_mcp/journal.py" = ["SIM115"]

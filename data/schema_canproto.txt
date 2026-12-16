@@ -1,0 +1,973 @@
+// ===== CanEntityAemInfinity.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityAemInfinityEcuData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inPps = 21;
+  type17 inIat = 13;
+  type17 inMap = 14;
+  type17 inInjPw = 15;
+  type17 inVspd = 16;
+  type17 inBaro = 17;
+  type17 inClt = 18;
+  type17 inIgnAng = 19;
+  type17 inLambda = 20;
+  type17 inOilp = 22;
+  type17 inFuelp = 23;
+  type17 inTorque = 24;
+}
+
+// ===== CanEntityBlinkmarineKeypadSimple.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBlinkmarineKeypadSimpleData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  int32 inSport = 18;
+  int32 nodeId = 99;
+  int32 buttonCount = 100;
+  int32 buttonIdPark = 101;
+  int32 buttonIdReverse = 102;
+  int32 buttonIdNeutral = 103;
+  int32 buttonIdDrive = 104;
+  int32 buttonIdManual = 105;
+  int32 buttonIdUpshift = 106;
+  int32 buttonIdDownshift = 107;
+  int32 buttonIdSport = 108;
+  bool buttonLongPark = 111;
+  bool buttonLongReverse = 112;
+  bool buttonLongNeutral = 113;
+  bool buttonLongDrive = 114;
+  bool buttonLongManual = 115;
+  bool buttonLongUpshift = 116;
+  bool buttonLongDownshift = 117;
+  bool buttonLongSport = 118;
+  CanEntityBlinkmarineKeypadSimpleData.Colour buttonParkColour = 121;
+  CanEntityBlinkmarineKeypadSimpleData.Colour buttonReverseColour = 122;
+  CanEntityBlinkmarineKeypadSimpleData.Colour buttonNeutralColour = 123;
+  CanEntityBlinkmarineKeypadSimpleData.Colour buttonDriveColour = 124;
+  CanEntityBlinkmarineKeypadSimpleData.Colour buttonManualColour = 125;
+  CanEntityBlinkmarineKeypadSimpleData.Colour backlightColour = 126;
+  enum Colour {
+    None = 0;
+    Red = 1;
+    Green = 2;
+    Blue = 4;
+  }
+}
+
+// ===== CanEntityBlinkmarineKeypadSlgData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBlinkmarineKeypadSlgData {
+  int32 outMode = 1;
+  int32 outLaunchControlStatus = 3;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inLaunchControl = 19;
+  int32 nodeId = 99;
+  int32 buttonCount = 100;
+}
+
+// ===== CanEntityBmwE46Dash.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwE46DashData {
+  type17 outCurrentGear = 11;
+  type17 outMode = 12;
+}
+
+// ===== CanEntityBmwE46M3Dash.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwE46M3DashData {
+  type17 outCurrentGear = 11;
+  type17 outMode = 12;
+}
+
+// ===== CanEntityBmwE92M3EcuData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwE92M3EcuData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outInputRpm = 16;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  int32 outClShiftMode = 18;
+  int32 outClTargetInputShaftSpeed = 19;
+  int32 outClClutchTorqueCapacity = 22;
+}
+
+// ===== CanEntityBmwE9xDash.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwE9xDashData {
+  type17 outCurrentGear = 11;
+  type17 outMode = 12;
+}
+
+// ===== CanEntityBmwEShifterData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwEShifterData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityBmwEShifterMData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwEShifterMData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityBmwF10zf8hpDashData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwF10zf8hpDashData {
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+}
+
+// ===== CanEntityBmwF10zf8hpData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwF10zf8hpData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inBrakeSwitch = 21;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+  int32 outClShiftMode = 18;
+  int32 outClTargetInputShaftSpeed = 19;
+  int32 outClClutchTorqueCapacity = 22;
+}
+
+// ===== CanEntityBmwF80DashData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwF80DashData {
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+  bool paramAlwaysN = 200;
+}
+
+// ===== CanEntityBmwF80getragDctData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwF80getragDctData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inBrakeSwitch = 21;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+  bool paramAlwaysN = 200;
+}
+
+// ===== CanEntityBmwF80ptcanData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwF80ptcanData {
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+  bool paramAlwaysN = 200;
+}
+
+// ===== CanEntityBmwFShifterData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwFShifterData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  bool paramSwapUpshiftDownshift = 101;
+  bool paramEnableBacklightFrame = 102;
+  int32 paramBacklightIntensity = 103;
+}
+
+// ===== CanEntityBmwFShifterMData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwFShifterMData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  bool paramSwapUpshiftDownshift = 101;
+  bool paramEnableBacklightFrame = 102;
+  int32 paramBacklightIntensity = 103;
+}
+
+// ===== CanEntityBmwShifterEmulatorE.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwShifterEmulatorEdata {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 outUpshift = 3;
+  int32 outDownshift = 4;
+  uint32 paramPtCanId = 101;
+}
+
+// ===== CanEntityBmwZf8hpOutData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityBmwZf8hpOutData {
+  type17 outRpm = 1;
+  type17 outTps = 2;
+  type17 outPps = 20;
+  type17 outBrakeSwitch = 21;
+  type17 outTorqueWithoutIntervention = 4;
+  type17 outTorqueWithIntervention = 11;
+  type17 outTorqueMax = 7;
+  type17 outTorqueMin = 8;
+  type17 outTorqueLoses = 9;
+  type17 outTorqueTheoretical = 12;
+  type17 outCoolantTemperature = 5;
+  type17 outOilTemperature = 6;
+  type17 outVechicleSpeedSensor = 10;
+  type17 outWheelRpm = 26;
+  type17 outWheelSpeedFL = 22;
+  type17 outWheelSpeedFR = 23;
+  type17 outWheelSpeedRL = 24;
+  type17 outWheelSpeedRR = 25;
+  type17 outDriveMode = 31;
+  type17 outTransWakeup = 80;
+  type17 inCurrentGear = 105;
+  type17 inNextGear = 106;
+  type17 inGearboxMode = 107;
+  type17 inOutputRpm = 108;
+  type17 inCut = 109;
+  type17 inBlip = 110;
+  type17 inNextGearRpm = 111;
+  type17 inTakeupStatus = 112;
+  type17 inGearRatio = 114;
+  type17 inTransmissionTemperature = 115;
+  type17 inInputShaftSpeed = 116;
+  type17 inDriveMode = 131;
+  type17 paramRevLimiter = 301;
+}
+
+// ===== CanEntityControlStrategyGcuDisplay.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityControlStrategyGcuDisplayData {
+  type17 outCurrentGear = 11;
+  type17 outMode = 12;
+  type17 outTemperature = 13;
+  type17 outVss = 14;
+}
+
+// ===== CanEntityEcuMasterCanSwitchBoardv3Data.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityEcuMasterCanSwitchBoardv3Data {
+  uint32 baseId = 1;
+  uint32 refreshRate = 2;
+  type17 outAn1 = 10;
+  type17 outAn2 = 11;
+  type17 outAn3 = 12;
+  type17 outAn4 = 13;
+  type17 outAn5 = 14;
+  type17 outAn6 = 15;
+  type17 outAn7 = 16;
+  type17 outAn8 = 17;
+  type17 outSw1 = 20;
+  type17 outSw2 = 21;
+  type17 outSw3 = 22;
+  type17 outSw4 = 23;
+  type17 outSw5 = 24;
+  type17 outSw6 = 25;
+  type17 outSw7 = 26;
+  type17 outSw8 = 27;
+}
+
+// ===== CanEntityEcuMasterGearDisplay.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityEcuMasterGearDisplayData {
+  type17 outCurrentGear = 101;
+  type17 outTemperature = 102;
+}
+
+// ===== CanEntityEmtron.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityEmtronData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inMap = 14;
+  type17 inIat = 15;
+  type17 inTorque = 16;
+}
+
+// ===== CanEntityEmuBlack.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityEmuBlackData {
+  uint32 baseId = 1;
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inIat = 13;
+  type17 inMap = 14;
+  type17 inInjPw = 15;
+  type17 inVspd = 16;
+  type17 inBaro = 17;
+  type17 inOilt = 18;
+  type17 inOilp = 19;
+  type17 inFuelp = 20;
+  type17 inClt = 21;
+  type17 inIgnAng = 22;
+  type17 inDwell = 23;
+  type17 inLambda = 24;
+  type17 inLamcorr = 25;
+  type17 inEgt1 = 26;
+  type17 inEgt2 = 27;
+  type17 inDbwPos = 28;
+  type17 inDbwTrgt = 29;
+  type17 inAn1 = 30;
+  type17 inAn2 = 31;
+  type17 inAn3 = 32;
+  type17 inAn4 = 33;
+  type17 inAn5 = 34;
+  type17 inAn6 = 35;
+  type17 inFlexFuel = 36;
+  type17 outCurrentGear = 101;
+  type17 outTargetGear = 105;
+  type17 outTemperature = 102;
+  type17 outCut = 103;
+  type17 outBlip = 104;
+  type17 outVss = 106;
+  type17 outMode = 107;
+  type17 outGcuCalculatedTorque = 108;
+  bool paramEnableCanSwBoard = 200;
+}
+
+// ===== CanEntityFueltechData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityFueltechData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inIat = 13;
+  type17 inMap = 14;
+  type17 inPriInjPw = 15;
+  type17 inSecInjPw = 36;
+  type17 inVspd = 16;
+  type17 inBaro = 17;
+  type17 inOilt = 18;
+  type17 inOilp = 19;
+  type17 inFuelp = 20;
+  type17 inClt = 21;
+  type17 inIgnAng = 22;
+  type17 inDwell = 23;
+  type17 inLambda = 24;
+  type17 inLamcorr = 25;
+  type17 inEgt1 = 26;
+  type17 inEgt2 = 27;
+  type17 inDbwPos = 28;
+  type17 inDbwTrgt = 29;
+  type17 inAn1 = 30;
+  type17 inAn2 = 31;
+  type17 inAn3 = 32;
+  type17 inAn4 = 33;
+  type17 inAn5 = 34;
+  type17 inAn6 = 35;
+}
+
+// ===== CanEntityGenericPaddlesData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityGenericPaddlesData {
+  int32 inPaddleUpshift = 18;
+  int32 inPaddleDownshift = 19;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityHaltechv2Data.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityHaltechv2Data {
+  type17 inRpm = 11;
+  type17 inMap = 12;
+  type17 inTps = 13;
+  type17 inCoolantp = 14;
+  type17 inFuelp = 15;
+  type17 inOilp = 16;
+  type17 inPps = 17;
+  type17 inWastegatep = 18;
+  type17 inInjPwPrimary = 19;
+  type17 inInjPwSecondary = 20;
+  type17 inInjDutyPrimary = 21;
+  type17 inInjDutySecondary = 22;
+  type17 inIgnAng = 23;
+  type17 inWheelSlip = 25;
+  type17 inWheelDiff = 26;
+  type17 inEngineAcceleration = 27;
+  type17 inMap2 = 28;
+  type17 inLambda1 = 29;
+  type17 inLambda2 = 30;
+  type17 inLambda3 = 31;
+  type17 inLambda4 = 32;
+  type17 inBrakePressure = 33;
+  type17 inWheelSpeedFront = 34;
+  type17 inWheelSpeedRear = 35;
+  type17 inClt = 36;
+  type17 inIat = 37;
+  type17 inFuelTemp = 38;
+  type17 inOilt = 39;
+  type17 inFlexFuel = 40;
+  type17 outCurrentGear = 101;
+  type17 outTemperature = 102;
+  type17 outCut = 103;
+  type17 outBlip = 104;
+  type17 outNextGearRpm = 105;
+  int32 outClShiftMode = 106;
+  int32 outClTargetInputShaftSpeed = 107;
+  int32 outClClutchTorqueCapacity = 108;
+  bool paramEnableIObox = 200;
+}
+
+// ===== CanEntityHolleyData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityHolleyData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inPps = 20;
+  type17 inIat = 13;
+  type17 inMap = 14;
+  type17 inInjPw = 15;
+}
+
+// ===== CanEntityLamborghiniGallardo2004Dash.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityLamborghiniGallardo2004DashData {
+  type17 outCurrentGear = 5;
+  type17 outGearboxMode = 7;
+  CanEntityLamborghiniGallardo2004DashData.Mode dashMode = 100;
+  enum Mode {
+    SevenGear = 0;
+    SixGear = 1;
+  }
+}
+
+// ===== CanEntityLamborghiniGallardo2004Ecu.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityLamborghiniGallardo2004EcuData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+}
+
+// ===== CanEntityMaxxEcuData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityMaxxEcuData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inIat = 13;
+  type17 inMap = 14;
+  type17 inInjPw = 15;
+  type17 inVspd = 16;
+  type17 inBaro = 17;
+  type17 inClt = 18;
+  type17 inIgnAng = 19;
+  type17 inLambda = 20;
+  type17 inFlexFuel = 36;
+  type17 outCut = 101;
+  type17 outBlip = 102;
+  type17 outTemperature = 103;
+  type17 outCurrentGear = 104;
+  type17 outNextGear = 105;
+  type17 outClutchApressure = 106;
+  type17 outClutchBpressure = 107;
+  type17 outClutchTorqueCapacity = 108;
+  type17 outGcuCalculatedTorque = 109;
+  type17 outVss = 110;
+  type17 outClutchASlip = 111;
+  type17 outClutchBSlip = 112;
+  type17 outClShiftMode = 113;
+}
+
+// ===== CanEntityMaxxEcuDcmData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityMaxxEcuDcmData {
+  type17 inRequestedPos = 1;
+  type17 outActualPos = 11;
+  type17 outCurrent = 12;
+  type17 outMotorTemp = 13;
+  type17 outOilTemp = 14;
+  type17 paramInFrame = 101;
+  type17 paramOutFrame = 102;
+}
+
+// ===== CanEntityMercedesBenzW210Data.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityMercedesBenzW210Data {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+}
+
+// ===== CanEntityMoTeCM1ProDragData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityMoTeCM1ProDragData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inPps = 13;
+  type17 inMap = 14;
+  type17 inIat = 15;
+  type17 inTorque = 16;
+  type17 inPriInjPw = 21;
+  type17 inPriFlexFuel = 22;
+  type17 inPriFuelPressure = 23;
+  type17 inPriFuelTemperature = 24;
+  type17 inSecInjPw = 31;
+  type17 inSecFlexFuel = 32;
+  type17 inSecFuelPressure = 33;
+  type17 inSecFuelTemperature = 34;
+  type17 outBlip = 101;
+  type17 outCut = 102;
+  type17 outInputShaftSpeed = 103;
+  type17 outNextGearRpm = 104;
+  type17 outMode = 111;
+  type17 outCurrentGear = 112;
+  type17 outNextGear = 113;
+  type17 outTargetGear = 114;
+  type17 outCurrentPreselection = 115;
+  type17 outNextPreselection = 116;
+  type17 outTransmissionTemperature = 117;
+  type17 outTakeupStatus = 118;
+  type17 outGcuCalculatedTrq = 121;
+  type17 outActiveClutchTorqueCapacity = 122;
+  type17 outClutchApressure = 123;
+  type17 outClutchBpressure = 124;
+  type17 outSelectorA = 131;
+  type17 outSelectorB = 132;
+  type17 outSelectorC = 133;
+  type17 outSelectorD = 134;
+  type17 outClutchAslip = 135;
+  type17 outClutchBslip = 136;
+  type17 paramMotecBaseId = 201;
+  type17 paramGcuBaseId = 202;
+}
+
+// ===== CanEntityMotec.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityMotecData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inPps = 13;
+  type17 inMap = 14;
+  type17 inIat = 15;
+  type17 inTorque = 16;
+}
+
+// ===== CanEntityMotecM1GeneralData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityMotecM1GeneralData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inPps = 13;
+  type17 inMap = 14;
+  type17 inIat = 15;
+  type17 inTorque = 16;
+  type17 inInjPw = 17;
+  type17 inFuelPressure = 18;
+  type17 inFuelTemperature = 19;
+}
+
+// ===== CanEntityNissan350zData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityNissan350zData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+}
+
+// ===== CanEntityNissan370zData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityNissan370zData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+}
+
+// ===== CanEntityPorscheEcuData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityPorscheEcuData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 inBrakeSwitch = 22;
+  type17 inBrakePressure = 23;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  int32 outClShiftMode = 18;
+  int32 outClTargetInputShaftSpeed = 19;
+  int32 outClClutchTorqueCapacity = 21;
+  int32 paramIdleSpeedNeutral = 101;
+  int32 paramIdleSpeedDrive = 102;
+  int32 paramIdleSpeedDriveBreak = 103;
+}
+
+// ===== CanEntityPorschePaddlesData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityPorschePaddlesData {
+  int32 inPaddleUpshift = 18;
+  int32 inPaddleDownshift = 19;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityPorscheShifterData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityPorscheShifterData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityScsDeltaData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityScsDeltaData {
+  type17 inRpm = 11;
+  type17 inTps = 12;
+  type17 inPps = 13;
+  type17 inMap = 14;
+  type17 inIat = 15;
+  type17 inInjPw = 16;
+  type17 outGcuCalculatedTrq = 101;
+  type17 outCut = 102;
+  type17 outBlip = 103;
+  type17 outNextGearRpm = 104;
+  type17 outCurrentGear = 105;
+  type17 outLaunch = 106;
+}
+
+// ===== CanEntityToyotaSupraMk5HeadLightsData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityToyotaSupraMk5HeadLightsData {
+  type17 outHeadlightStatus = 1;
+  type17 outParkingStatus = 2;
+}
+
+// ===== CanEntityVagDashData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityVagDashData {
+  type17 outCurrentGear = 11;
+  type17 outMode = 12;
+  CanEntityVagDashData.Mode dashMode = 100;
+  enum Mode {
+    SevenGear = 0;
+    SixGear = 1;
+  }
+}
+
+// ===== CanEntityVagMed9Data.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityVagMed9Data {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  CanEntityVagMed9Data.Mode dashMode = 100;
+  enum Mode {
+    SevenGear = 0;
+    SixGear = 1;
+  }
+}
+
+// ===== CanEntityVagMqbConfigData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityVagMqbConfigData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+}
+
+// ===== CanEntityVagMqbShifterData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityVagMqbShifterData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  int32 inSport = 18;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityVagPaddlesData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityVagPaddlesData {
+  int32 inPaddleUpshift = 18;
+  int32 inPaddleDownshift = 19;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanEntityVagShifterData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanEntityVagShifterData {
+  int32 outMode = 1;
+  int32 outGear = 2;
+  int32 inPark = 11;
+  int32 inReverse = 12;
+  int32 inNeutral = 13;
+  int32 inDrive = 14;
+  int32 inManual = 15;
+  int32 inUpshift = 16;
+  int32 inDownshift = 17;
+  int32 inSport = 18;
+  bool paramSwapUpshiftDownshift = 101;
+}
+
+// ===== CanbusEntityBmwMxxDmeData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanbusEntityBmwMxxDmeData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 15;
+  type17 inMap = 3;
+  type17 inTorqueWithoutIntervention = 4;
+  type17 inTorqueWithIntervention = 26;
+  type17 inTorqueLoses = 13;
+  type17 inTorqueTheoretical = 14;
+  type17 inTorqueMax = 27;
+  type17 inTorqueMin = 28;
+  type17 inClt = 11;
+  type17 inOilTemp = 19;
+  type17 inWheelSpeedFL = 20;
+  type17 inWheelSpeedFR = 21;
+  type17 inWheelSpeedRL = 22;
+  type17 inWheelSpeedRR = 23;
+  type17 inVehicleSpeedSensor = 24;
+  type17 inBrakeStatus = 25;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outTransmissionTemperature = 16;
+  type17 outInputShaftSpeed = 17;
+  type17 outGearRatio = 18;
+  type17 outDriveMode = 31;
+}
+
+// ===== CanbusEntityFordFalconData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanbusEntityFordFalconData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+}
+
+// ===== CanbusEntityLsE38PCMData.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CanbusEntityLsE38PCMData {
+  type17 inRpm = 1;
+  type17 inTps = 2;
+  type17 inPps = 20;
+  type17 inMap = 3;
+  type17 inTorque = 4;
+  type17 outCurrentGear = 5;
+  type17 outNextGear = 6;
+  type17 outGearboxMode = 7;
+  type17 outOutputRpm = 8;
+  type17 outCut = 9;
+  type17 outBlip = 10;
+  type17 outNextGearRpm = 11;
+  type17 outTakeupStatus = 12;
+  type17 outMode = 13;
+  type17 outGearRatio = 14;
+  type17 outTransmissionTemperature = 15;
+  type17 outInputShaftSpeed = 16;
+}
+

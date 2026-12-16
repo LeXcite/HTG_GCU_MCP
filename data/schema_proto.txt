@@ -1,0 +1,922 @@
+// ===== CommandResult.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+enum CommandResult {
+  ok = 0;
+  flashWriteError = 1;
+  flashEraseError = 2;
+  verifyError = 3;
+  certificateError = 4;
+  commandDecodeError = 5;
+  contentDecodeError = 6;
+  aesKeyError = 7;
+  aesPublicKeyError = 8;
+  aesPrivateKeyError = 9;
+  aesNotInitializedError = 10;
+  aesDecryptError = 11;
+  memoryError = 50;
+  fatalError = 100;
+  notSupported = 101;
+}
+
+// ===== SoftwareServer.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+enum Result {
+  Ok = 0;
+  Error = 1;
+}
+message SoftwareServerRequest {
+  GetSerialNumberReq getSerialNumber = 1;
+  GetFirmwareVersionsReq getFirmwareVersion = 2;
+  SendPacketToGcu sendPacketToGcu = 3;
+  ReconnectReq reconnect = 4;
+  ConnectReq connect = 5;
+  ShowMessageReq showMessage = 6;
+  ShowEulaReq showEula = 7;
+  FirmwareUploadReq firmwareUpload = 8;
+  SetTokenReq setToken = 9;
+  GetTokenReq getToken = 10;
+  LoginPromptReq loginPrompt = 11;
+  UdsReq udsReq = 12;
+  UdsProcedureListReq udsProcedureListReq = 14;
+}
+message SoftwareServerResponse {
+  GetSerialNumberResp getSerialNumber = 1;
+  GetFirmwareVersionsResp getFirmwareVersion = 2;
+  ReceivePacketFromGcu receivePacketFromGcu = 3;
+  ReconnectResp reconnect = 4;
+  ConnectResp connect = 5;
+  ShowMessageResp showMessage = 6;
+  ShowEulaResp showEula = 7;
+  FirmwareUploadResp firmwareUpload = 8;
+  SetTokenResp setToken = 9;
+  GetTokenResp getToken = 10;
+  LoginPromptResp loginPrompt = 11;
+  UdsResp udsResp = 12;
+  UdsProcedureListResp udsProcedureListResp = 14;
+}
+message GetSerialNumberReq {
+}
+message GetSerialNumberResp {
+  string serialNo = 1;
+  GetSerialNumberResp.DeviceMode deviceMode = 2;
+  uint32 deviceUsbVID = 3;
+  uint32 deviceUsbPID = 4;
+  string vin = 11;
+  enum DeviceMode {
+    LegacyMode = 0;
+    BootloaderMode = 1;
+    ApplicationMode = 2;
+  }
+}
+message FirmwareVersion {
+  string version = 1;
+}
+message GetFirmwareVersionsReq {
+  repeated FirmwareVersion firmwareVersions = 1;
+}
+message GetFirmwareVersionsResp {
+  string version = 1;
+}
+message ReceivePacketFromGcu {
+  uint32 timestamp = 1;
+  bytes data = 2;
+  int32 progress = 3;
+  int32 progressTotal = 4;
+}
+message SendPacketToGcu {
+  uint32 timestamp = 1;
+  bytes data = 2;
+  int32 progress = 3;
+  int32 progressTotal = 4;
+}
+message ReconnectReq {
+}
+message ReconnectResp {
+}
+message ConnectReq {
+  string serialNo = 1;
+}
+message ConnectResp {
+  Result result = 2;
+}
+message ShowMessageReq {
+  string messageTitle = 1;
+  string messageText = 2;
+  string messageInformativeText = 3;
+  ShowMessageReq.Icon messageIcon = 4;
+  repeated ShowMessageReq.Buttons messageButtons = 5;
+  ShowMessageReq.Buttons defaultButton = 6;
+  ShowMessageReq.Buttons escapeButton = 7;
+  enum Icon {
+    NoIcon = 0;
+    Question = 4;
+    Information = 1;
+    Warning = 2;
+    Critical = 3;
+  }
+  enum Buttons {
+    bNoButton = 0;
+    bOk = 1;
+    bOpen = 2;
+    bSave = 3;
+    bCancel = 4;
+    bClose = 5;
+    bDiscard = 6;
+    bApply = 7;
+    bReset = 8;
+    bRestoreDefaults = 9;
+    bHelp = 10;
+    bSaveAll = 11;
+    bYes = 12;
+    bYesToAll = 13;
+    bNo = 14;
+    bNoToAll = 15;
+    bAbort = 16;
+    bRetry = 17;
+    bIgnore = 18;
+  }
+}
+message ShowMessageResp {
+  ShowMessageResp.Buttons clickedButton = 1;
+  enum Buttons {
+    bNoButton = 0;
+    bOk = 1;
+    bOpen = 2;
+    bSave = 3;
+    bCancel = 4;
+    bClose = 5;
+    bDiscard = 6;
+    bApply = 7;
+    bReset = 8;
+    bRestoreDefaults = 9;
+    bHelp = 10;
+    bSaveAll = 11;
+    bYes = 12;
+    bYesToAll = 13;
+    bNo = 14;
+    bNoToAll = 15;
+    bAbort = 16;
+    bRetry = 17;
+    bIgnore = 18;
+  }
+}
+message ShowEulaReq {
+  string eulaCondition = 1;
+}
+message ShowEulaResp {
+  bool eulaAccepted = 1;
+  bool offroadAccepted = 2;
+}
+message FirmwareUploadReq {
+  repeated FirmwareUploadReq.UploadStep uploadStep = 1;
+  int32 stepCount = 2;
+  message UploadStep {
+    int32 step = 1;
+    bytes command = 2;
+    bytes checksum = 3;
+    bool checkpoint = 4;
+  }
+}
+message FirmwareUploadResp {
+  FirmwareUploadResp.UploadResult uploadResult = 1;
+  enum UploadResult {
+    rError = 0;
+    rOk = 1;
+  }
+}
+message SetTokenReq {
+}
+message SetTokenResp {
+}
+message GetTokenReq {
+}
+message GetTokenResp {
+}
+message LoginPromptReq {
+}
+message LoginPromptResp {
+}
+message UdsReq {
+  int32 node = 1;
+  bytes command = 2;
+}
+message UdsResp {
+  int32 node = 1;
+  bytes response = 2;
+}
+message UdsProcedureListReq {
+  repeated UdsProcedureListReq.UdsProcedureItem items = 1;
+  message UdsProcedureItem {
+    int32 itemId = 1;
+    string label = 2;
+  }
+}
+message UdsProcedureListResp {
+  string procedure = 1;
+}
+
+// ===== aes_keys.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message AesKey {
+  bytes key = 1;
+}
+message AesEncryptedData {
+  bytes iv = 1;
+  bytes encryptedData = 2;
+}
+
+// ===== blackbox.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message BlackboxFile {
+  repeated BlackboxFileLine line = 10;
+  repeated BlackboxCandumpFileLine lineCan = 11;
+}
+message BlackboxFileL {
+  repeated bytes line = 10;
+  repeated bytes lineCan = 11;
+}
+message BlackboxFileLine {
+  uint32 seqNo = 1;
+  uint32 timestamp = 3;
+  repeated type17 dataInput = 2;
+  repeated type17 dataOutput = 4;
+}
+message BlackboxCandumpFileLine {
+  uint32 seqNo = 1;
+  uint32 timestamp = 2;
+  uint32 canId = 3;
+  uint32 messageId = 4;
+  bool extended = 5;
+  bytes data = 6;
+}
+
+// ===== bootloader_commands.proto (package None, syntax proto3) deps=['CommandResult.proto']
+syntax = "proto3";
+import "CommandResult.proto";
+message ResetToBootloader {
+}
+message BootloaderRsaPublicKey {
+  bytes data = 1;
+}
+message CommandAesKey {
+  bytes data = 1;
+}
+message KeyExchangeRequest {
+  bytes data = 1;
+}
+message KeyExchangeResponse {
+  int32 commandResult = 1;
+  bytes publicKey = 2;
+}
+message CommandData {
+  bytes data = 1;
+}
+message Ping {
+  uint32 seq_no = 1;
+}
+message ModulePublicKeyRequest {
+}
+message ModulePublicKeyResponse {
+  bytes serialNumber = 1;
+  bytes keychain = 2;
+}
+message LoaderCommands {
+  EraseBlock erase = 2;
+  WriteBlock write = 3;
+  Reset reset = 4;
+}
+message EraseBlock {
+  uint32 index = 1;
+  uint32 addr = 2;
+  uint32 size = 3;
+}
+message WriteBlock {
+  uint32 index = 1;
+  uint32 addr = 2;
+  bytes data = 3;
+}
+message Reset {
+  uint32 index = 1;
+}
+message CommandReturn {
+  uint32 commandNo = 1;
+  CommandResult result = 2;
+}
+message Pong {
+  uint32 seq_no = 1;
+}
+
+// ===== bootloader_config.proto (package None, syntax proto3) deps=['rsa_keys.proto']
+syntax = "proto3";
+import "rsa_keys.proto";
+message FirmwareSignature {
+  bytes key = 1;
+  uint32 signatureKeyNo = 2;
+  bytes signature = 3;
+  bytes sha256 = 4;
+}
+message BootloaderConfigData {
+  USBDeviceInfo bootloaderInfo = 1;
+  USBDeviceInfo applicationInfo = 2;
+  string serialNo = 3;
+  bytes chainOfTrust = 5;
+  bytes boardKey = 6;
+  SignedData deviceId = 7;
+}
+message USBDeviceInfo {
+  string manufacturer = 1;
+  string name = 2;
+  fixed32 vid = 3;
+  fixed32 pid = 4;
+  fixed32 version = 5;
+}
+
+// ===== candump.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message CandumpStartReq {
+}
+message CandumpStopReq {
+}
+message CandumpStartResp {
+}
+message CandumpStopResp {
+}
+message CandumpResp {
+  uint32 canId = 1;
+  uint32 timestamp = 2;
+  uint32 msgId = 3;
+  bool isExtended = 4;
+  bool isFd = 6;
+  bool isBrs = 7;
+  bytes data = 5;
+}
+message CanSetupBaudrateReq {
+  uint32 canId = 1;
+  int32 baudrate = 2;
+  bool fdEnable = 3;
+  int32 fdBaudrate = 4;
+}
+message CanSetupBaudrateResp {
+  uint32 canId = 1;
+  CanSetupBaudrateResp.Result result = 2;
+  enum Result {
+    Ok = 0;
+    Fault = 1;
+  }
+}
+message CanSetupTerminationReq {
+  uint32 canId = 1;
+  bool enableTermination = 2;
+}
+message CanSetupTerminationResp {
+  uint32 canId = 1;
+  CanSetupTerminationResp.Result result = 2;
+  enum Result {
+    Ok = 0;
+    Fault = 1;
+  }
+}
+message CanSendMessageReq {
+  uint32 canId = 1;
+  uint32 msgId = 3;
+  bool isExtended = 4;
+  bytes data = 5;
+  bool isFd = 6;
+  bool isBrs = 7;
+}
+message CanSendMessageResp {
+  uint32 canId = 1;
+  CanSendMessageResp.Result result = 2;
+  enum Result {
+    Ok = 0;
+    Fault = 1;
+  }
+}
+
+// ===== commands.proto (package None, syntax proto3) deps=['bootloader_commands.proto', 'datalogger_commands.proto', 'scope_commands.proto', 'virtual_inputs.proto', 'pid_commands.proto', 'map_commands.proto', 'io_commands.proto', 'gcu_commands.proto', 'device_id.proto', 'driver_commands.proto', 'fault_commands.proto', 'candump.proto', 'CommandResult.proto', 'isoTP.proto']
+syntax = "proto3";
+import "bootloader_commands.proto";
+import "datalogger_commands.proto";
+import "scope_commands.proto";
+import "virtual_inputs.proto";
+import "pid_commands.proto";
+import "map_commands.proto";
+import "io_commands.proto";
+import "gcu_commands.proto";
+import "device_id.proto";
+import "driver_commands.proto";
+import "fault_commands.proto";
+import "candump.proto";
+import "CommandResult.proto";
+import "isoTP.proto";
+message Command {
+  uint32 version = 1;
+  ResetToBootloader resetToBootloader = 2;
+  BootloaderRsaPublicKey firmwarePublicKey = 3;
+  BootloaderRsaPublicKey encryptionPublicKey = 4;
+  CommandAesKey aesKey = 5;
+  CommandData command = 6;
+  Ping ping = 7;
+  ModulePublicKeyRequest getModuleKey = 8;
+  Reset reset = 9;
+  KeyExchangeRequest keyExchange = 10;
+  CandumpStartReq candumpStart = 15;
+  CandumpStopReq candumpStop = 16;
+  CanSetupBaudrateReq canSetupBaudrate = 20;
+  CanSetupTerminationReq canSetupTermination = 21;
+  CanSendMessageReq canSendMessage = 30;
+  GetDeviceId getDeviceId = 50;
+  GetFirmwareId getFirmwareId = 51;
+  DataloggerStart loggerStart = 100;
+  DataloggerStop loggerStop = 101;
+  DataloggerDataReq loggerGetData = 102;
+  VirtualInputOverride virtualInputOverride = 110;
+  VirtualInputSet virtualInputSet = 111;
+  PidTunerStartReq pidTunerStart = 120;
+  PidTunerSetPidReq pidTunerSet = 121;
+  PidTunerGetPidReq pidTunerGet = 122;
+  PidTunerResetReq pidTunerReset = 123;
+  MapTunerStartReq mapTunerStart = 130;
+  MapTunerGetMapDetailsReq mapTunerGetMapDetails = 131;
+  MapTunerSetMapLabelReq mapTunerSetMapLabel = 132;
+  MapTunerGetMapLabelReq mapTunerGetMapLabel = 133;
+  MapTunerSetMapValueReq mapTunerSetMapValue = 134;
+  MapTunerGetMapValueReq mapTunerGetMapValue = 135;
+  MapTunerGetMapReq mapTunerGetMap = 136;
+  MapTunerGetLastGetValueReq mapTunerGetLastGetValue = 137;
+  WriteConfigurationReq writeConfiguration = 150;
+  ReadConfigurationReq readConfiguration = 151;
+  EraseConfigurationReq eraseConfiguration = 152;
+  WriteCalibrationReq writeCalibration = 155;
+  DriverCalibrationStartReq calibrationStart = 160;
+  DriverCalibrationStatusReq calibrationStatus = 161;
+  DriverCalibrationEraseReq calibrationErase = 162;
+  FaultGetFaultCountReq faultGetFaultCount = 170;
+  FaultGetFaultsReq faultGetFaults = 171;
+  FaultCleanFaultsReq faultCleanFaults = 172;
+  IoTunerSetInputParamReq ioTunerSetInputParamReq = 200;
+  ScopeDataReq scopeDataReq = 220;
+  IsoTpSendMessageReq isoTpSendMessageReq = 250;
+}
+message Response {
+  uint32 version = 1;
+  FatalError fatalError = 2;
+  CommandResult result = 3;
+  Pong pong = 4;
+  ModulePublicKeyResponse publicKey = 5;
+  KeyExchangeResponse keyExchange = 10;
+  CandumpStartResp candumpStart = 15;
+  CandumpStopResp candumpStop = 16;
+  CandumpResp candump = 17;
+  CanSetupBaudrateResp canSetupBaudrate = 20;
+  CanSetupTerminationResp canSetupTermination = 21;
+  CanSendMessageResp canSendMessage = 30;
+  DeviceId deviceId = 50;
+  FirmwareId firmwareId = 51;
+  DataloggerStartResp loggerStarted = 100;
+  DataloggerStopResp loggerStopped = 101;
+  DataloggerDataResp loggerData = 102;
+  VirtualInputOverrideResp virtualInputOverride = 110;
+  VirtualInputSetResp virtualInputSet = 111;
+  PidTunerStartResp pidTunerStart = 120;
+  PidTunerSetPidResp pidTunerSet = 121;
+  PidTunerGetPidResp pidTunerGet = 122;
+  PidTunerResetResp pidTUnerReset = 123;
+  MapTunerStartResp mapTunerStart = 130;
+  MapTunerGetMapDetailsResp mapTunerGetMapDetails = 131;
+  MapTunerSetMapLabelResp mapTunerSetMapLabel = 132;
+  MapTunerGetMapLabelResp mapTunerGetMapLabel = 133;
+  MapTunerSetMapValueResp mapTunerSetMapValue = 134;
+  MapTunerGetMapValueResp mapTunerGetMapValue = 135;
+  MapTunerGetMapResp mapTunerGetMap = 136;
+  MapTunerGetLastGetValueResp mapTunerGetLastGetValue = 137;
+  WriteConfigurationResp writeConfiguration = 150;
+  ReadConfigurationResp readConfiguration = 151;
+  EraseConfigurationResp eraseConfiguration = 152;
+  WriteCalibrationResp writeCalibration = 155;
+  DriverCalibrationStartResp calibrationStart = 160;
+  DriverCalibrationStatusResp calibrationStatus = 161;
+  DriverCalibrationEraseResp calibrationErase = 162;
+  FaultGetFaultCountResp faultGetFaultCount = 170;
+  FaultGetFaultsResp faultGetFaults = 171;
+  FaultCleanFaultsResp faultCleanFaults = 172;
+  IoTunerSetInputParamResp ioTunerSetInputParamResp = 200;
+  ScopeDataResp scopeDataResp = 220;
+  IsoTpSendMessageResp isoTpSendMessageResp = 250;
+  IsoTpResp isoTpResp = 251;
+}
+message ResponseCandump {
+  uint32 version = 1;
+  bytes candump = 17;
+}
+message ResponseDatalogger {
+  uint32 version = 1;
+  DataloggerDataResp loggerData = 102;
+}
+message FatalError {
+  string message = 1;
+  bytes details = 2;
+}
+
+// ===== datalogger_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message DataloggerStart {
+  uint32 frequency = 1;
+  repeated uint32 inputs = 2;
+  DataloggerStart.DataloggerMode mode = 3;
+  enum DataloggerMode {
+    active = 0;
+    passive = 1;
+  }
+}
+message DataloggerStartResp {
+}
+message DataloggerStop {
+}
+message DataloggerStopResp {
+}
+message DataloggerDataReq {
+}
+message DataloggerDataResp {
+  uint32 seqNo = 1;
+  uint32 timestamp = 3;
+  repeated type17 data = 2;
+}
+
+// ===== device_id.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message GetDeviceId {
+}
+message DeviceId {
+  bytes mcuId = 1;
+  bytes qspiFlashId = 2;
+  bytes storageId = 3;
+}
+message GetFirmwareId {
+}
+message FirmwareId {
+  uint32 major_version = 1;
+  uint32 minor_version = 2;
+  uint32 build_version = 3;
+}
+
+// ===== driver_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+enum CalibrationMode {
+  FullAdaptation = 0;
+  OutputsOnly = 1;
+  ControlersOnly = 2;
+  Dynamic = 3;
+}
+message DriverCalibrationStartReq {
+  CalibrationMode calibrationMode = 1;
+}
+message DriverCalibrationStartResp {
+}
+message DriverCalibrationStatusReq {
+}
+message DriverCalibrationStatusResp {
+  DriverCalibrationStatusResp.CalibrationStatus status = 1;
+  enum CalibrationStatus {
+    Invalid = 0;
+    Idle = 1;
+    Busy = 2;
+    OutputWaiting = 3;
+    OutputAdaptation = 4;
+    ControlerWaiting = 5;
+    ControlerAdaptation = 6;
+    DynamicAdaptationWaiting = 7;
+    DynamicAdaptation = 8;
+  }
+}
+message DriverCalibrationEraseReq {
+  DriverCalibrationEraseReq.Calibration calibration = 1;
+  int32 controllerId = 2;
+  int32 categoryId = 3;
+  type17 parameterId = 4;
+  enum Calibration {
+    Invalid = 0;
+    OutputAdaptation = 1;
+    ControllerAdaptation = 2;
+  }
+}
+message DriverCalibrationEraseResp {
+}
+
+// ===== fault_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message FaultGetFaultCountReq {
+}
+message FaultGetFaultCountResp {
+  uint32 activeFaultCount = 1;
+  uint32 inactiveFaultCount = 2;
+}
+message FaultGetFaultsReq {
+}
+message FaultItem {
+  uint32 type = 1;
+  uint32 mode = 2;
+  uint32 category = 3;
+  uint32 faultId = 4;
+  uint32 componentId = 5;
+  repeated type17 parameters = 6;
+}
+message FaultGetFaultsResp {
+  repeated FaultItem faults = 1;
+}
+message FaultCleanFaultsReq {
+}
+message FaultCleanFaultsResp {
+}
+
+// ===== firmwareFile.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message FirmwareFile {
+  uint32 version = 1;
+  bytes firmwarePublicKey = 2;
+  bytes encryptionPublicKey = 3;
+  bytes aesKey = 4;
+  repeated FirmwareCommand commands = 5;
+}
+message FirmwareCommand {
+  uint32 index = 1;
+  bytes data = 2;
+  bool checkpoint = 3;
+}
+
+// ===== gcu_commands.proto (package None, syntax proto3) deps=['CommandResult.proto']
+syntax = "proto3";
+import "CommandResult.proto";
+message WriteConfigurationReq {
+  uint32 segment = 1;
+  bytes data = 2;
+}
+message WriteConfigurationResp {
+  CommandResult result = 1;
+  uint32 segment = 2;
+  uint32 bytesWritten = 3;
+}
+message ReadConfigurationReq {
+  uint32 segment = 1;
+}
+message ReadConfigurationResp {
+  CommandResult result = 1;
+  uint32 segment = 2;
+  bytes data = 3;
+}
+message EraseConfigurationReq {
+  uint32 segment = 1;
+}
+message EraseConfigurationResp {
+  uint32 segment = 2;
+  CommandResult result = 1;
+}
+message WriteCalibrationReq {
+  bytes data = 1;
+}
+message WriteCalibrationResp {
+  CommandResult result = 1;
+  uint32 bytesWritten = 2;
+}
+
+// ===== io_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message IoTunerSetInputParamReq {
+  uint32 inputId = 1;
+  uint32 paramId = 2;
+  type17 value = 3;
+}
+message IoTunerSetInputParamResp {
+  uint32 inputId = 1;
+  uint32 paramId = 2;
+  IoTunerSetInputParamResp.InputSetStatus status = 3;
+  enum InputSetStatus {
+    Ok = 0;
+    ParamNotKnown = 1;
+    InvalidInputList = 2;
+    InputIdOutOfRange = 3;
+    InputNotFound = 4;
+  }
+}
+
+// ===== isoTP.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message IsoTpResp {
+  uint32 sourceId = 1;
+  bytes data = 2;
+}
+message IsoTpSendMessageReq {
+  uint32 targetId = 1;
+  bytes data = 2;
+}
+message IsoTpSendMessageResp {
+  uint32 targetId = 1;
+  IsoTpSendMessageResp.Result result = 2;
+  enum Result {
+    Ok = 0;
+    Fault = 1;
+  }
+}
+
+// ===== map_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+enum MapTunerCommandResult {
+  mapTunerOk = 0;
+  mapTunerWrongValue = 1;
+  mapTunerValidationError = 2;
+  mapTunerMapNotFound = 3;
+}
+enum MapTunerMapAxis {
+  xAxis = 0;
+  yAxis = 1;
+}
+message MapTunerStartReq {
+}
+message MapTunerStartResp {
+  uint32 mapCount = 1;
+}
+message MapTunerGetMapDetailsReq {
+  uint32 mapId = 1;
+}
+message MapTunerGetMapDetailsResp {
+  uint32 mapId = 1;
+  uint32 sizeX = 2;
+  uint32 sizeY = 3;
+}
+message MapTunerSetMapLabelReq {
+  uint32 mapId = 1;
+  MapTunerMapAxis axis = 2;
+  uint32 position = 3;
+  type17 label = 4;
+}
+message MapTunerSetMapLabelResp {
+  uint32 mapId = 1;
+  MapTunerMapAxis axis = 2;
+  uint32 position = 3;
+  MapTunerCommandResult result = 4;
+}
+message MapTunerGetMapLabelReq {
+  uint32 mapId = 1;
+  MapTunerMapAxis axis = 2;
+  uint32 position = 3;
+}
+message MapTunerGetMapLabelResp {
+  uint32 mapId = 1;
+  MapTunerMapAxis axis = 2;
+  uint32 position = 3;
+  type17 label = 4;
+  MapTunerCommandResult result = 5;
+}
+message MapTunerSetMapValueReq {
+  uint32 mapId = 1;
+  uint32 x = 2;
+  uint32 y = 3;
+  type17 value = 4;
+}
+message MapTunerSetMapValueResp {
+  uint32 mapId = 1;
+  uint32 x = 2;
+  uint32 y = 3;
+  MapTunerCommandResult result = 4;
+}
+message MapTunerGetMapValueReq {
+  uint32 mapId = 1;
+  uint32 x = 2;
+  uint32 y = 3;
+}
+message MapTunerGetMapValueResp {
+  uint32 mapId = 1;
+  uint32 x = 2;
+  uint32 y = 3;
+  type17 value = 4;
+  MapTunerCommandResult result = 5;
+}
+message MapTunerGetMapReq {
+  uint32 mapId = 1;
+}
+message MapTunerGetMapResp {
+  uint32 mapId = 1;
+  repeated type17 x = 2;
+  repeated type17 y = 3;
+  repeated type17 values = 4;
+}
+message MapTunerGetLastGetValueReq {
+  uint32 mapId = 1;
+}
+message MapTunerGetLastGetValueResp {
+  uint32 mapId = 1;
+  type17 x = 2;
+  type17 y = 3;
+  type17 value = 4;
+}
+
+// ===== pid_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message PidTunerStartReq {
+}
+message PidTunerStartResp {
+  uint32 pidCount = 1;
+}
+message PidTunerSetPidReq {
+  uint32 pidId = 1;
+  int32 p = 2;
+  int32 i = 3;
+  int32 d = 4;
+  int32 lowLimit = 5;
+  int32 highLimit = 6;
+}
+message PidTunerSetPidResp {
+  uint32 pidId = 1;
+}
+message PidTunerGetPidReq {
+  uint32 pidId = 1;
+}
+message PidTunerGetPidResp {
+  uint32 pidId = 1;
+  int32 p = 2;
+  int32 i = 3;
+  int32 d = 4;
+  int32 lowLimit = 5;
+  int32 highLimit = 6;
+}
+message PidTunerResetReq {
+  uint32 pidId = 1;
+}
+message PidTunerResetResp {
+  uint32 pidId = 1;
+}
+
+// ===== rsa_keys.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message PublicKey {
+  KeyInfo keyInfo = 1;
+  bytes modulus = 2;
+  bytes publicExponent = 3;
+}
+message PrivateKey {
+  KeyInfo keyInfo = 1;
+  bytes modulus = 2;
+  bytes publicExponent = 3;
+  bytes privateExponent = 4;
+  bytes primeFirst = 5;
+  bytes primeSecond = 6;
+}
+message KeyInfo {
+  uint32 sequenceNo = 1;
+  uint32 keySeries = 2;
+  uint64 timestamp = 3;
+  KeyCapabilities capabilities = 4;
+}
+message KeyCapabilities {
+  bool rootOfTrust = 1;
+  bool series = 2;
+  bool device = 3;
+  bool updateOffLine = 4;
+  bool update = 8;
+  bool firmware = 9;
+  bool encryption = 5;
+  bool configuration = 6;
+  bool development = 7;
+}
+message SignedData {
+  bytes data = 1;
+  bytes signature = 2;
+  uint32 keySequenceNo = 3;
+}
+message EncryptedData {
+  bytes cryptogram = 1;
+  uint32 keySequenceNo = 2;
+}
+message RsaKeychain {
+  repeated SignedData keys = 1;
+}
+
+// ===== scope_commands.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message ScopeDataReq {
+  uint32 channel = 1;
+}
+message ScopeDataResp {
+  uint32 channel = 1;
+  uint32 sequenceNo = 3;
+  uint32 timestamp = 4;
+  repeated type17 data = 2;
+}
+
+// ===== virtual_inputs.proto (package None, syntax proto3) deps=[]
+syntax = "proto3";
+message VirtualInputOverride {
+  uint32 virtualInputId = 1;
+  bool enableOverride = 2;
+}
+message VirtualInputOverrideResp {
+  uint32 virtualInputId = 1;
+}
+message VirtualInputSet {
+  uint32 virtualInputId = 1;
+  type17 virtualInputValue = 2;
+}
+message VirtualInputSetResp {
+  uint32 virtualInputId = 1;
+}
+

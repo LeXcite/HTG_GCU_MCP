@@ -1,0 +1,42 @@
+Logger data shape - disambiguation probe, 06.12.2026, COM6, bench unit
+==================================================================================
+
+Purpose: decide whether DataloggerDataResp.data field 2 carries a header varint
+before the values, or exactly one value per requested input.
+
+Method: cobs_probe.py primitives (build_frame / logger_start_payload /
+logger_data_req_payload / logger_stop_payload). One start/getData/stop cycle per
+case. Link-only, no KL30 (Rule #5). Follow-up to the full scenario captured in
+..\captures\cobs_logger_20261206_224408.bin (research tree).
+
+Results (TX payloads are COBS frames; RX shown as decoded payload after the
+12-byte header, hex):
+
+  inputs=[7]     -> data blob 1 byte:  01        -> varints [1]
+  inputs=[0]     -> data blob 2 bytes: a2 1f     -> varints [4002]
+  inputs=[3, 9]  -> data blob 2 bytes: 01 01     -> varints [1, 1]
+
+Conclusion: no header. data (field 2, packed varints) holds exactly one value
+per requested input, in order. Value of input 0 floats without KL30
+(observed 4008 / 1360 / 4002 across samples - garbage, Rule #5); all other
+requested inputs read a constant 1 on this unit.
+
+From the main scenario capture (cobs_logger_20261206_224408.bin):
+
+  loggerStart inputs=[0..63] packed  -> Response{version=1, loggerStarted{}}
+  loggerStart unpacked encoding      -> also accepted (loggerStarted{})
+  loggerGetData #1 -> Response{version=1, loggerData{
+                        data: 65 bytes = 64 varints [4008, 1 x63],
+                        timestamp: 9268397 }}          (seqNo absent = 0)
+  loggerGetData #2 -> Response{version=1, loggerData{
+                        seqNo: 1,
+                        data: 65 bytes = 64 varints [1360, 1 x63],
+                        timestamp: 9271415 }}
+  loggerStop -> Response{version=1, loggerStopped{}}
+
+  seqNo: per-start block counter, begins at 0 (omitted by proto3 default);
+         resets on each loggerStart (verified across cycles).
+  timestamp: monotonic, ~9.27-9.42 M over the session; consistent with
+         milliseconds of unit uptime (HYPOTHESIS, not confirmed).
+  No spontaneous data stream observed while started (final passive listen
+  3.0 s silent) - the plane is pull-based (host sends loggerGetData).

@@ -1,0 +1,24 @@
+# ---- local research tree (not published) --------------------------------
+# Wire journals, segment dumps, config backups and sweep scripts. PROTOCOL_GCU.md
+# cites them by name; they live in the maintainer's local research tree
+# (the parent directory of this repo). The runtime recreates captures/ here.
+captures/
+
+# Engineering diary (night report 07.12): local narrative, cites the private
+# knowledge base; the published facts live in PROTOCOL_GCU.md section 6/7.
+NIGHT_REPORT_20261207.md
+
+# REA analysis bundles (large exports). The decompiles they summarize are
+# published as evidence/ghidra_pseudocode/*.c
+evidence/*.bundle
+
+# ---- python ---------------------------------------------------------------
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/

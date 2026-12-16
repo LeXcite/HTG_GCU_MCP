@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htg-gcu-mcp"
+version = "0.1.0"
+description = "MCP server for the GCU direct UART link: COBS/921600 protobuf protocol, gated tools, wire-verified contract"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "LeXcite" }]
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3.0",
+    "pyserial>=3.5",
+]
+keywords = [
+    "mcp",
+    "gcu",
+    "gearbox",
+    "serial",
+    "cobs",
+    "protobuf",
+    "reverse-engineering",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Hardware",
+]
+
+[project.urls]
+Repository = "https://github.com/LeXcite/HTG_GCU_MCP"
+
+[project.scripts]
+gcu-mcp = "gcu_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["gcu_mcp*"]
