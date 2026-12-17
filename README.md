@@ -49,6 +49,8 @@ python -m gcu_mcp --port COM6
 
 ## MCP client configuration
 
+Any MCP client works. Claude-style (`mcpServers`):
+
 ```json
 {
   "mcpServers": {
@@ -60,15 +62,54 @@ python -m gcu_mcp --port COM6
 }
 ```
 
+OpenCode (V2, `mcp.servers` in `opencode.json(c)`):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "gcu": {
+        "type": "local",
+        "command": ["gcu-mcp", "--port", "COM6"]
+      }
+    }
+  }
+}
+```
+
 The console script `gcu-mcp` appears after `pip install -e .`;
-equivalently `python -m gcu_mcp` from the repo root. The COM number is
-not stable across unit reboots — re-discover it by VID/PID
-(`VID_04D8`, `PID_E4C0..E4C3`) and pass it to `port_connect(port=...)`.
+equivalently `python -m gcu_mcp` from the repo root — or from anywhere
+with `PYTHONPATH` pointed at the repo (how the maintainer runs it
+without installing). The COM number is not stable across unit reboots —
+re-discover it by VID/PID (`VID_04D8`, `PID_E4C0..E4C3`) and pass it to
+`port_connect(port=...)`.
 
 The server starts **disconnected**: the agent calls `port_connect`
 before any wire tool, so the port stays free for the vendor GUI or
 another process (single port owner). `--auto-connect` restores the eager
 behaviour.
+
+### Lifecycle: start and stop on demand (OpenCode)
+
+OpenCode connects a configured local server automatically when its
+directory opens; a server registered in the **project** config runs only
+while that project is open. Two levers, both hot — config reloads on
+save, no restart needed:
+
+- `"disabled": true` keeps the server configured without connecting:
+  the process stops and the COM port frees. Flip it back to `false` and
+  the server comes up in seconds, its tools included.
+- `/mcps` connects/disconnects within a session without touching config.
+
+While the process runs but the link is down it is idle by construction:
+no background threads or timers (frame reads happen inside tool calls),
+0 % CPU, and the COM port is held only between `port_connect` and
+`port_disconnect`. The ~70 MB resident set is the Python + MCP runtime.
+
+One app-level caveat: MCP servers registered **globally** run one
+instance per open directory in the desktop app; a project-scoped server
+like this one is unaffected.
 
 ### Command-line flags
 
