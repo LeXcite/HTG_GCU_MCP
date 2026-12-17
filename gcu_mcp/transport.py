@@ -30,6 +30,7 @@ import threading
 import time
 
 import serial
+import serial.tools.list_ports
 
 from gcu_mcp import commands, journal, pb, wire
 
@@ -121,11 +122,24 @@ class GcuLink:
                     "tab that holds it (single port owner)" % (self.port, e)) from e
             # unit identity for the state-changing-operation guard (07.12):
             # read the USB serial the driver reports; a missing attribute or
-            # an empty string both mean "unknown" (None).
+            # an empty string both mean "unknown" (None). pyserial 3.5's
+            # Windows backend has no serial_number attribute at all, so fall
+            # back to serial.tools.list_ports, which reads the serial from the
+            # USB descriptor via the device instance path (17.12).
+            sn = None
             try:
                 sn = self._ser.serial_number
             except Exception:
                 sn = None
+            if not sn:
+                try:
+                    sn = next(
+                        (i.serial_number
+                         for i in serial.tools.list_ports.comports()
+                         if i.device == self.port),
+                        None)
+                except Exception:
+                    sn = None
             self.unit_serial = sn or None
             if self.journal_path:
                 try:

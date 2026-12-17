@@ -18,6 +18,7 @@ exposed to that vector (or to flash writes) by accident.
    Read-only tools work on ANY unit (in-car shakedown plan, wave 3).
 """
 import contextlib
+import types
 
 import pytest
 
@@ -264,4 +265,36 @@ class TestLinkSerial:
         link = transport.GcuLink("COMX")
         link.open()
         assert link.unit_serial is None
+        link.close()
+
+    def test_missing_serial_falls_back_to_list_ports(self, monkeypatch):
+        """Windows pyserial 3.5 has no Serial.serial_number attribute; the
+        fallback must read the serial from serial.tools.list_ports instead
+        (17.12, second-PC diagnosis). pyserial's own value still wins when
+        present (POSIX), so the fallback only fires on a falsy result."""
+
+        class S:
+            def __init__(self, **kw):
+                pass  # no serial_number attribute at all
+
+            def write(self, d):
+                return len(d)
+
+            def flush(self):
+                pass
+
+            def read(self, n):
+                return b""
+
+            def close(self):
+                pass
+
+        monkeypatch.setattr(transport.serial, "Serial", S)
+        monkeypatch.setattr(
+            transport.serial.tools.list_ports, "comports",
+            lambda: [types.SimpleNamespace(device="COMX",
+                                           serial_number="GCU2204187")])
+        link = transport.GcuLink("COMX")
+        link.open()
+        assert link.unit_serial == "GCU2204187"
         link.close()
