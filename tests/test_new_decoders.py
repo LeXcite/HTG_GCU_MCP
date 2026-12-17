@@ -54,6 +54,10 @@ class TestIdentityAndKeys:
         out = commands.decode_response(_resp(51, inner))
         assert out["kind"] == "firmwareId"
         assert out["major"] == 512
+        # vendor 8.8 packing (PROTOCOL_GCU 5 item 4): 512/256 = 0x0200/0x0100
+        # -> studio "2.0.1", loader "2.0.10"
+        assert out["version"] == "2.0.1"
+        assert out["version_loader"] == "2.0.10"
 
 
 class TestCanPlane:

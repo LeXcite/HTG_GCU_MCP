@@ -220,9 +220,13 @@ They must be carried into the client as-is: they tell whether a command was acce
    firmware blocks or fails while reading the QSPI flash / storage IDs (the unit's power
    section is dead). Verify: the same command on the in-car unit, or watch the
    native app on the bench — does its device-ID field stay empty?
-4. **`FirmwareId` value encoding** — the unit answered `{major=512, minor=256, build=absent}`
-   while the studio shows "2.0.1" and the loader "2.0.10" (= 2.0.1 b0). Raw values recorded;
-   the display mapping (512/256 → 2.0.1) is not established. Not blocking.
+4. ~~`FirmwareId` value encoding~~ — **closed 17.12** (live on the in-car unit):
+   major/minor are 8.8-style pairs packed in one u16 — field 1 = `major<<8|minor`
+   (512 = 0x0200 → 2.0), field 2 = `patch<<8|build` (256 = 0x0100 → 1.0), field 3
+   (build) absent. The decoder now emits the vendor strings next to the raw
+   values: `version` = major.minor.patch → "2.0.1" (what the studio shows),
+   `version_loader` = patch and build with no separator → "2.0.10" (what the
+   vendor loader prints).
 5. **Handshake order** — ping alone is enough for a pong; whether `aesKey`/`keyExchange`
    gates config-plane commands is still open (for configs, judging by the GUI, it is not).
 6. **`segment` values** for `ReadConfigurationReq` — **partially closed 06.12 late night**

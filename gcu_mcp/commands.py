@@ -442,6 +442,16 @@ def _dec_firmware_id(out, f):
     out["major"] = _first_varint(f, 1)
     out["minor"] = _first_varint(f, 2)
     out["build"] = _first_varint(f, 3)
+    # Vendor packing (PROTOCOL_GCU 5 item 4, closed 17.12 on the in-car
+    # unit): major/minor are 8.8-style pairs in one u16 - field1 =
+    # major<<8|minor (512 = 0x0200), field2 = patch<<8|build (256 =
+    # 0x0100). The studio shows major.minor.patch -> "2.0.1"; the vendor
+    # loader prints patch and build with no separator -> "2.0.10".
+    major = out["major"]
+    minor = out["minor"]
+    out["version"] = "%d.%d.%d" % (major >> 8, major & 0xFF, minor >> 8)
+    out["version_loader"] = "%d.%d.%d%d" % (major >> 8, major & 0xFF,
+                                            minor >> 8, minor & 0xFF)
 
 
 def _dec_logger_data(out, f):

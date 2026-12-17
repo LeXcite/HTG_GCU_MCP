@@ -236,7 +236,9 @@ class GcuTools:
             if fw["kind"] == "firmwareId":
                 out["firmware"] = {"major": fw.get("major"),
                                    "minor": fw.get("minor"),
-                                   "build": fw.get("build")}
+                                   "build": fw.get("build"),
+                                   "version": fw.get("version"),
+                                   "version_loader": fw.get("version_loader")}
             else:
                 out["notes"].append("getFirmwareId: unexpected response "
                                     "kind=%s" % fw["kind"])

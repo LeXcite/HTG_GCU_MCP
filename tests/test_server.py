@@ -91,6 +91,10 @@ class TestGcuTools:
         out = tools.info()
         assert out["firmware"]["major"] == 512
         assert out["firmware"]["minor"] == 256
+        # FW is the live in-car vector (build field absent); the 8.8 decode
+        # must still yield the vendor strings (PROTOCOL_GCU 5 item 4)
+        assert out["firmware"]["version"] == "2.0.1"
+        assert out["firmware"]["version_loader"] == "2.0.10"
 
     def test_info_device_id_silence_tolerant(self):
         # no 50 in responses -> exchange raises LinkTimeout -> note, not crash
